@@ -124,6 +124,10 @@ L'éditeur des constantes écrit aussi, sur la troisième ligne, l'invite `Value
 
 Les cases `EDIT` des menus `12h` (`{`, `}`, `NAM▶S`, `EDIT`, `OPS`) et `34h` ou `35h` (STAT) ouvrent l'écran `0Eh`, installé en `0B:4031h`, dont le descripteur est `0B:41E6h`. Sa routine des touches est `0B:45EFh`. Le menu des noms de listes `5Ah` y est ouvert en `0B:43AEh` et `0B:4424h`. Le second éditeur, en page 06h, demande d'abord le nom de la liste (`06:6817h`), puis l'édite (`06:6824h`, menu `58h`) ; aucune touche ni aucun menu ne l'ouvre, mais une entrée de la page 0Dh y mène.
 
+![Éditeur de listes](images/33_listes.png)
+
+*L'éditeur de listes (2nd STAT, EDIT) avec `xStat` et `yStat` remplies ; la ligne du bas montre l'élément sous le curseur.*
+
 Un troisième descripteur, `06:7420h`, se trouve dans du code que rien n'atteint (`06:7391h` à `06:7580h`). Il ouvre le menu `36h`, qui propose `xStat`, `yStat` et `fStat`, et son voisin `06:7555h` le menu `38h` (`INSi`, `DELi`, `Sortx`, `Sorty`, `CLRxy`) : ce sont les menus d'un éditeur des listes de statistiques.
 
 #### Les touches de l'éditeur de listes
@@ -164,6 +168,10 @@ La routine des touches de l'éditeur de vecteurs, `0C:5F36h`, ne traite elle-mê
 | `DELi` | retire l'élément ; les suivants remontent |
 
 Six éléments tiennent à l'écran. Une flèche ↓ devant le dernier ou ↑ devant le premier signale les éléments cachés, et la liste défile avec le curseur : `V = [1,2]` portée à 9 montre `e1` à `e6`, puis `e4` à `e9` quand le curseur atteint `e9`.
+
+<img src="images/37_vecteur_1.png" alt="Vecteur, début" width="256"> <img src="images/37_vecteur_2.png" alt="Vecteur, fin" width="256">
+
+*Un vecteur de 9 éléments : `e1` à `e6` avec la flèche ↓, puis `e4` à `e9` avec la flèche ↑ quand le curseur atteint `e9`.*
 
 #### Les touches de l'éditeur des constantes
 
@@ -247,6 +255,10 @@ La case `TABLE` ouvre l'écran `19h` (`0B:5488h`, descripteur `0B:5DA2h`), et `T
 ## Les écrans de réglages
 
 Les écrans `MODE` (`01:6827h`), `FORMT` (`01:68DDh`), le réglage de la table et les réglages de chaque tracé statistique (`01:693Bh`) partagent un même moteur. Chacun lui confie une liste d'articles de 17 octets : `01:684Eh` range l'adresse de la liste en `D137h` et le nombre d'articles en `D139h`, et le numéro de l'article courant est en `D13Ah`. La routine `01:6A4Dh` calcule l'adresse de cet article (liste + 17 × numéro), la range en `D13Bh` et la place dans IX.
+
+![MODE](images/37_mode.png)
+
+*L'écran MODE : chaque ligne est une liste d'articles, le réglage en cours est en vidéo inverse.*
 
 | Octets | Contenu |
 |---|---|

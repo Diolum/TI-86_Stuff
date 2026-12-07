@@ -8,6 +8,10 @@ Sur la calculatrice, une conversion s'écrit `5 ft►m` : la valeur, l'unité de
 
 La flèche est le jeton `3Eh`. Elle est suivie des deux noms d'unités, rangés comme des noms ordinaires : un jeton de `33h` à `3Ah` qui donne la longueur (code moins `32h`), puis les lettres. La valeur à convertir est le résultat de l'expression qui précède.
 
+![Menu CONV](images/28_conv.png)
+
+*2nd CONV puis LNGTH : les unités de longueur, chacune un article du menu.*
+
 Quand l'interpréteur rencontre ce jeton (`58D2h`, page 03h), il passe à la routine `68B5h`, qui travaille en deux temps.
 
 1. Elle lit les deux noms par le relais `3C2Ch`, qui mène à la routine `4D70h` de la page 01h. Chaque appel rend un code d'unité : le premier va dans H, le second dans L.

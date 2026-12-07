@@ -44,6 +44,7 @@ Documentation tirée du désassemblage de la ROM prototype `ti86v16_flash.rom` e
 38. [Le tampon d'édition : saisie, curseur et touches d'édition](38_tampon_d_edition.md)
 39. [Le code que rien n'atteint : chemins indirects et code mort](39_code_non_atteint.md)
 40. [Programmes : écriture, rangement, transfert et applications](40_programmes_et_applications.md)
+41. [Curiosités à essayer depuis l'éditeur de programmes](41_curiosites.md)
 
 ## État du désassemblage
 
@@ -73,7 +74,7 @@ Portée de ce classement :
 - `asm/outils/` : les programmes Python qui produisent ces fichiers, avec leur mode d'emploi.
 - `asm/fulldis.py` : un désassembleur linéaire, qui lit la ROM d'un bout à l'autre sans séparer le code des données. Les listings de `asm/` viennent des outils de `asm/outils/`.
 - `schema/` : le schéma électrique complet, en PDF et en image, et une image par bloc (chapitre 31).
-- `images/` : les planches du chapitre 19.
+- `images/` : les planches du chapitre 19 et les captures d'écran de la calculatrice (chapitres 3, 5 à 11, 13, 24, 26 à 28, 30, 32, 34, 36, 37 et 41).
 
 ## Points non traités
 

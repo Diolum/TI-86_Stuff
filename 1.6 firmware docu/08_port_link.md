@@ -81,6 +81,10 @@ Chaque paquet est suivi d'un ACK de l'autre côté. Les trois dialogues courants
 4. récepteur : ACK ;
 5. émetteur : EOT quand il n'a plus rien à envoyer.
 
+<img src="images/08_link.png" alt="Menu LINK" width="256"> <img src="images/08_link_send.png" alt="Menu SEND" width="256">
+
+*2nd LINK : le menu `SEND`, `RECV`, `SND85`, puis, sous `SEND`, le choix de ce qu'il faut envoyer.*
+
 Demander une variable : REQ avec l'en-tête de ce qu'on veut ; l'autre répond ACK puis VAR, et l'échange continue comme ci-dessus.
 
 Copie d'écran : SCR ; la calculatrice répond ACK puis un DATA de 1024 octets, qui est la mémoire d'écran telle quelle.

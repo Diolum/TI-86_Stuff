@@ -125,6 +125,10 @@ Entre `46FBh` et `4733h`, chaque entrée de création officielle est précédée
 
 Les données des variables occupent les pages de RAM à partir du bas et montent ; la table des variables part de `BFFFh` en page 7 et descend. La place libre est l'écart entre les deux. La routine `1BF8h` la calcule à partir de deux adresses de trois octets (page, puis adresse) : le bas de la table, rangé en `D29Ah`, et la fin des données, rangée en `D29Dh`. Elle rend la différence moins 2 dans A et HL, ou zéro si la mémoire est pleine.
 
+![MEM, RAM](images/27_mem_ram.png)
+
+*2nd MEM, RAM sur une calculatrice remise à zéro : 98 226 octets libres, et la place prise par chaque type de variable.*
+
 L'écran de mémoire (`0A:6777h`) affiche cette valeur sous le titre « MEM FREE », puis la place prise par chaque sorte de variable. La routine `0A:6829h` parcourt toute la table des variables ; pour chaque entrée, elle ajoute la taille des données (`2100h`) et celle de l'entrée elle-même (longueur du nom plus 6) à un compteur de trois octets choisi selon le type, dans OP4, OP5 et OP6. La table `0A:67DFh` donne ensuite, pour chacune des 11 lignes de l'écran, le texte et le compteur à afficher.
 
 | Ligne | Compteur | Ligne | Compteur |

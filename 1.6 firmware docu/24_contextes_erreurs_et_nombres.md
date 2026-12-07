@@ -95,6 +95,10 @@ Le tableau donne chaque descripteur, la routine qui l'installe, puis les menus e
 
 Le descripteur `0A:5705h` est celui de l'écran de calcul ([chapitre 36](36_ecran_de_calcul.md)) : sa routine des touches exécute la ligne quand on appuie sur ENTER. Le [chapitre 37](37_ecrans_et_editeurs.md) relie ces descripteurs aux numéros d'écran et aux touches ou aux menus qui les ouvrent. 
 
+![Are you sure?](images/24_are_you_sure.png)
+
+*La confirmation d'une remise à zéro (2nd MEM, RESET, ALL) : « Are you sure? » et le menu `6Dh`, YES et NO.*
+
 ## Le filet d'erreur
 
 Une routine qui lance un calcul risqué pose d'abord un filet. Si une erreur survient plus bas, quelle que soit la profondeur des appels, l'exécution reprend à l'adresse donnée au moment de la pose, avec le numéro de l'erreur dans A.
@@ -129,6 +133,10 @@ Le numéro d'une erreur tient dans les sept bits de poids faible de A. La routin
 La page 0 contient 35 petites entrées, de `0E84h` à `0F11h`, qui chargent un numéro dans A et sautent en `0F13h`, directement ou par l'entrée voisine. La plupart mettent aussi le bit 7. Celles de « GRAPH WINDOW », « ZOOM » et « LINK » le laissent à zéro, comme la seconde entrée de « MEMORY » (`0ECDh`), qui ne lève l'erreur que si le bit 2 de `(IY+19)` est mis. Les autres numéros n'ont pas d'entrée en page 0. SINGULARITY (26) est pourtant levée : le solveur de la page 05h charge `9Ah` dans A et saute en `0F13h` sans passer par une entrée (`05:7684h`, voir le [chapitre 34](34_calcul_numerique.md)). LABEL (22) aussi : `Goto` charge `96h` et saute en `0F13h` quand l'étiquette n'existe pas dans le programme (`03:49B9h`).
 
 Le bit 7 sert à l'écran d'erreur. En `6336h`, page 09h, un numéro sans ce bit fait toujours demander le menu `51h`. Avec ce bit, la routine demande le menu `50h`, sauf dans deux cas qu'elle teste à part et qui ramènent au menu `51h`. Le menu `50h` propose GOTO et QUIT, le menu `51h` QUIT seul (voir le [chapitre 26](26_menus.md)).
+
+![ERROR 07 SYNTAX](images/24_erreur.png)
+
+*Une erreur de syntaxe, numéro 7 avec le bit 7 : le menu `50h` propose GOTO et QUIT.*
 
 | Numéro | Message | Entrée de la page 0 | A | Entrée système |
 |---|---|---|---|---|

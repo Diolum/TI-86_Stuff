@@ -102,6 +102,10 @@ Quand le bit 4 de l'octet d'options est mis, la définition s'arrête à l'adres
 
 Le système garde la trace des menus ouverts dans deux piles de trois niveaux, chacune de 12 octets.
 
+![Deux rangées de menus](images/26_deux_rangees.png)
+
+*2nd MATH puis NUM : le menu MATH reste dans la rangée du haut, avec la case NUM marquée, et le sous-menu occupe la rangée du bas.*
+
 | Pile | Zone | Pointeur | Nombre de menus |
 |---|---|---|---|
 | 1 | `C201h` à `C20Ch` | `C20Dh` | `C20Fh` |

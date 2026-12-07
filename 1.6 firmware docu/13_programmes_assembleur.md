@@ -72,7 +72,11 @@ Un programme assembleur peut exister sous deux formes, et le chargeur regarde se
 
 Forme compilée : le programme commence par `8Eh 28h`. Le reste est du code machine tel quel. Le chargeur le recopie d'un bloc à l'adresse `D748h` (`582Ah`).
 
-Forme texte : le programme commence par `AsmPrgm`, suivi du code écrit en chiffres hexadécimaux, deux caractères par octet. Le chargeur (`5847h`) lit les caractères deux par deux, saute les fins de ligne (caractère `D6h`), convertit `0` à `9` et `A` à `F` en valeurs, range chaque octet obtenu à partir de `D748h` et s'arrête à la fin du programme. Tout autre caractère provoque une erreur (`0EA4h`). C'est ce qui permet de taper un programme assembleur directement sur la calculatrice ; `AsmComp(` sert à fabriquer une fois pour toutes la forme compilée, plus courte et plus rapide à lancer.
+Forme texte : le programme commence par `AsmPrgm`, suivi du code écrit en chiffres hexadécimaux, deux caractères par octet. Le chargeur (`5847h`) lit les caractères deux par deux, saute les fins de ligne (caractère `D6h`), convertit `0` à `9` et `A` à `F` en valeurs, range chaque octet obtenu à partir de `D748h` et s'arrête à la fin du programme. Tout autre caractère provoque une erreur (`0EA4h`). C'est ce qui permet de taper un programme assembleur directement sur la calculatrice (marche à suivre et exemples au [chapitre 41](41_curiosites.md)) ; `AsmComp(` sert à fabriquer une fois pour toutes la forme compilée, plus courte et plus rapide à lancer.
+
+![Programme AsmPrgm](images/41_editeur_willy.png)
+
+*Un programme en forme texte dans l'éditeur : `AsmPrgm`, puis le code en chiffres hexadécimaux (ici `JP 1ADBh`, [chapitre 41](41_curiosites.md)).*
 
 Avant de lire ces octets, le chargeur convertit en jetons un programme encore rangé sous forme de texte (`3134h`, voir le [chapitre 40](40_programmes_et_applications.md)). Dans les deux cas l'exécution démarre ensuite par un simple saut en `D748h` (`58B6h`). Un programme assembleur est donc toujours assemblé pour cette adresse, et il se termine par `RET`.
 

@@ -25,6 +25,10 @@ Cette table est tirée du relevé de la carte : chaque touche porte le texte de 
 
 La touche ^ est sur `KEY_C1` et `KEY_L6`. Au ras de la touche, la piste `KEY_L6` du dessus rejoint une via qui descend vers son contact : la liaison a été vérifiée sur la carte. Le test point de 1,5 mm de `KEY_L6` est juste à côté, au dessous, entre ceux de `KEY_L5` et de `KEY_L7`. La touche ON est à part, entre la masse et la broche 15.
 
+![Test du clavier de l'autotest](images/10_clavier.png)
+
+*Le test du clavier de l'autotest ([chapitre 10](10_autotest.md)) affiche la position de la touche attendue, rangée puis colonne : 11 pour F1.*
+
 ## Du code de touche à l'action
 
 Le balayage de la matrice donne un code brut. Le système le convertit ensuite en un code de touche qui tient compte de [2nd] et [ALPHA] : c'est ce code que rend l'appel `_getkey`, et que Texas Instruments nomme `kEnter`, `kSin`, `kCapA`...

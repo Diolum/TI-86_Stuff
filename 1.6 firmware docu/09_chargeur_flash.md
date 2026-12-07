@@ -22,6 +22,10 @@ La valeur `7463h` ne correspond pas, sauf hasard, à la somme de la RAM. Après 
 8. Le bloc est écrit (voir plus bas), puis le chargeur attend le paquet suivant. Un nouvel en-tête reprend à l'étape 4. La fin de transmission, commande `92h`, reçoit son accusé ; « Done » s'affiche, une pause suit, puis `OUT (06),00h` et `RST 00h` relancent la machine. Elle s'arrête alors comme si elle avait été éteinte, et la touche ON la rallume sur la RAM effacée.
 9. Toute autre commande reçoit d'abord un accusé, puis le refus `36h` avec la raison `01h` (`0F:40B7h`), et c'est l'erreur. Un en-tête dont l'octet 4 n'est pas `16h` reçoit le même refus (`0F:405Ch`).
 
+![Waiting](images/09_waiting.png)
+
+*Le chargeur lancé par ALPHA F sur l'écran MODE du prototype : « Waiting », en attente du premier paquet.*
+
 ## Les paquets
 
 Le format est celui des échanges de la calculatrice ([chapitre 8](08_port_link.md)) : identifiant, commande, longueur sur deux octets, données, somme sur deux octets. Le chargeur se présente avec l'identifiant `85h`, celui d'une TI-85. Un accusé ou un CTS reprend dans son champ de longueur la longueur du dernier paquet reçu (`0F:4237h`). Un échange complet pour un bloc de 256 octets destiné à l'adresse `7F00h` de la page 0Dh :

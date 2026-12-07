@@ -27,6 +27,10 @@ Tant que la marque est là, les flèches ne déplacent plus le curseur de la lig
 
 Une liste de douze nombres, `{1234.5678 2469.1356 …}`, s'affiche d'abord sous la forme `{1234.5678 2469.1356 …`. Après quatre appuis sur la flèche droite, la ligne devient `….5678 2469.1356 370…` : quatre caractères sont passés à gauche, et les deux bords portent le signe de la suite cachée.
 
+<img src="images/36_liste_1.png" alt="Liste tronquée" width="256"> <img src="images/36_liste_2.png" alt="Liste décalée" width="256">
+
+*La liste de l'exemple, puis la même ligne après quatre appuis sur la flèche droite.*
+
 ## L'historique des lignes
 
 Les dernières lignes exécutées sont gardées dans une zone de 128 octets, de `CE2Ch` à `CEABh`. La case `CEACh` compte les lignes gardées, `CE2Ah` pointe sur la fin de la zone. Avant d'ajouter une ligne, la routine retire les plus anciennes (`186Fh`) jusqu'à ce que la nouvelle tienne, puis décale le contenu (`LDDR`) et recopie la ligne en tête.

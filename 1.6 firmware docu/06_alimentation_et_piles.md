@@ -8,10 +8,14 @@ Le détecteur de tension U1 a sa sortie sur la ligne `KEY_L1` (bit 0 lu). Son se
 
 | Où | Ce qui est écrit | Résistances mises à la masse | Suite |
 |---|---|---|---|
-| `0CDCh` | `F8h` (bits 0, 1, 2 à 0) | R7b par `KEY_L9`, R3 par `KEY_C1` | bit 0 lu à 0 : la routine ne revient pas, chemin d'arrêt |
+| `0CDCh`, au réveil | `F8h` (bits 0, 1, 2 à 0) | R7b par `KEY_L9`, R3 par `KEY_C1` | bit 0 lu à 0 : la routine ne revient pas ; l'écran est effacé (`3E00h`), l'avertissement « Your batteries are low. Recommend change of batteries. » s'écrit (`3E06h`, puis `09:5360h`), et le réveil continue en `0D51h` |
 | `00B2h`, à chaque interruption d'horloge si le bit 6 de `(IY+30)` est mis | `7Fh` (bit 7 à 0) | R4 par la broche 31 | relu à l'interruption suivante en `0077h` ; bit 0 à 0 : extinction immédiate par `0C67h` |
 
 Conséquence pour le brochage : la broche 31 du T6A43 est la sortie du bit 7 du port 1. Elle suit les broches 24 à 30 (bits 0 à 6) et aucun groupe de touches n'y est relié.
+
+![Avertissement des piles faibles](images/06_piles_faibles.png)
+
+*L'avertissement des piles faibles, écrit lignes 1, 2, 4, 5 et 6 (`09:5360h`). L'entrée système `5398h` y mène aussi : le programme PILES du [chapitre 41](41_curiosites.md) l'affiche à la demande.*
 
 ## Arrêt et réveil
 
@@ -23,6 +27,10 @@ Touche ON (`0BDEh`) : le bit 3 du port 3 doit rester stable pendant `097Ah` lect
 1. `OUT (04),56h` ; `OUT (06),41h` ; `OUT (03),00h`.
 2. Si `C1D8h` contient `A55Ah` : reprise directe, contraste remis (`0D74h`).
 3. Sinon nouvelle somme de la RAM : égale, reprise en `0C7Bh` ; différente, effacement de `C000h` à `FFFFh` et réinitialisation complète. C'est le cas « Mem cleared » (texte en `2623h`).
+
+![Mem cleared](images/06_mem_cleared.png)
+
+*Après l'effacement de la RAM : « Mem cleared » et « Defaults set ». La remise à zéro volontaire (2nd MEM, RESET) mène au même écran.*
 
 Port 4 : `57h` en marche, `56h` au réveil, `16h` pendant l'écriture de la flash, et de nouveau `56h` après chaque bloc écrit, jusqu'au redémarrage ([chapitre 9](09_chargeur_flash.md)). Le rôle de chaque bit n'est pas établi.
 

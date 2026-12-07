@@ -34,6 +34,10 @@ La zone de texte est bornée par deux cases : `D13Dh` donne sa première ligne, 
 
 `_vputmap` (`775Dh`) écrit un caractère à la position du crayon, `_penCol` (`C37Ch`) et `_penRow` (`C37Dh`), en pixels. Le dessin, trouvé par `3A88h`, commence par sa largeur, qui est ajoutée à `_penCol`. Si le caractère dépasse le bord droit (colonne 128, ou une limite propre à un contexte), il n'est pas écrit. Le dessin compte 6 lignes, ou 7 quand `textEraseBelow` (bit 1 de `(IY+5)`) demande d'effacer aussi la ligne de dessous.
 
+![Petite police](images/32_petite_police.png)
+
+*Les menus s'écrivent en petite police (ici 2nd CHAR puis GREEK) ; la grande police reste celle des lignes de texte.*
+
 Cette limite propre sert à l'éditeur de listes (contexte `0Eh`). Le nom de chaque colonne y est écrit en tête par `0B:5292h`, qui range en `D082h` la colonne de départ plus 33 points et lève le bit 3 de `(IY+27)` le temps de l'écriture. Tant que ce bit est levé et que l'écran courant est `0Eh`, `_vputmap` compare la fin du caractère à `D082h` au lieu de 128 (`01:777Bh` à `01:778Fh`) : un nom trop long pour sa colonne s'arrête au dernier caractère qui tient. Une colonne sans liste montre `________` (texte `28DAh`).
 
 Le caractère va dans la mémoire de l'écran, ou dans le tampon graphique `_plotSScreen` quand le bit 6 de `(IY+24)` est mis : c'est ainsi que les textes d'un graphe restent dans le tampon et réapparaissent quand le graphe est recopié.

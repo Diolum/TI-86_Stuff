@@ -10,6 +10,10 @@ Chaque port est décrit avec ce que la ROM y écrit, ce qu'elle y lit, et la con
 - La ROM n'écrit que `7Ch`, ce qui place l'écran en `FC00h`, et une seule fois, au démarrage (`0E64h`). Le chargeur flash contient une autre écriture de cette valeur (page 0Fh, `459Bh`), qu'aucune instruction n'appelle.
 - Un programme peut y écrire autre chose pour afficher une autre zone de mémoire sans rien copier.
 
+![La RAM vue par l'écran](images/41_ram_1.png)
+
+*Le port 0 à 0 : l'écran montre la RAM à partir de C000h, un point par bit (programme RAM du [chapitre 41](41_curiosites.md)).*
+
 ## Port 1 : clavier, et mesure des piles
 
 - Écriture : un bit par sortie, 0 = sortie tirée à la masse. Bits 0 à 6 : les sept groupes de touches (`KEY_L9`, `KEY_C1` à `KEY_C6`, broches 24 à 30). Bit 7 : `BAT_THR` (broche 31), qui ne va à aucune touche mais au détecteur de piles.

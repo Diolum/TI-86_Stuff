@@ -102,6 +102,10 @@ Pour 1/x, chaque niveau ne garde en attente que les sous-intervalles proches de 
 
 `Solver(` à trois arguments mène à `7116h`, à quatre arguments à `7101h` ; les deux rejoignent le même code en `712Ah`. Les calculs `ROOT`, `ISECT` et `INFLC` du graphe y entrent aussi, par `70EEh` et `70DBh` ([chapitre 30](30_graphique.md)). Les valeurs de travail sont rangées par tranches de 10 octets dans une zone dont l'adresse est gardée en `C9DFh` : la borne basse à +6Eh, la borne haute à +64h, les deux points courants à +46h et +3Ch. Une vingtaine de petites routines, de `67EEh` à `697Eh`, copient une tranche dans OP1 ou OP2, ou l'inverse.
 
+![Solveur](images/34_solveur.png)
+
+*Le solveur sur `x²-2` : l'équation devient `exp=x²-2`, la solution trouvée est √2, et `left-rt` donne l'écart entre les deux membres.*
+
 | Étape | Déroulement | Adresses |
 |---|---|---|
 | bornes | sans liste de bornes, le solveur prend -1 × 10^99 et 1 × 10^99 ; une liste de bornes doit avoir deux éléments (erreur DIMENSION), et la borne basse doit être inférieure à la haute (erreur BOUND) | `711Dh`, `7781h`, `7130h` |

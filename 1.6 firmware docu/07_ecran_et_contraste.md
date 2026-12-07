@@ -64,6 +64,11 @@ Le chargeur flash de la page 0Fh a sa propre copie de la grande police (`45BBh` 
 
 Le fichier `asm/page_0C.asm` montre chaque caractère avec son dessin, par exemple pour la lettre A : `.###./#...#/#...#/#####/#...#/#...#/#...#`.
 
+
+<img src="images/41_police_1.png" alt="Codes 00h à 7Fh" width="256"> <img src="images/41_police_2.png" alt="Codes 80h à FFh" width="256">
+
+*Les 256 codes écrits par `_putc` : `01h` à `ECh` ont leur dessin, `00h` et les codes au-delà de `ECh` donnent le pavé de `D0h` (programme POLICE du [chapitre 41](41_curiosites.md)).*
+
 ## Les tensions de l'écran
 
 Un écran de ce type a besoin de six niveaux de tension, du + jusqu'à une tension négative.

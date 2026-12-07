@@ -134,6 +134,10 @@ Pendant `ZSQR` et `ZFIT`, une erreur de calcul de numéro 1 à 5 (OVERFLOW, DIV 
 
 Pendant qu'un curseur est sur le graphe, l'opération en cours est notée par un numéro en `C555h` : `4Fh` pour le curseur libre, posé par défaut à l'ouverture (`04:4DE2h`). `TRACE` et les articles du menu `MATH` sont traduits en numéros d'opération par deux tables de 16 octets (`04:5A11h` pour les codes, `04:5A21h` pour les numéros, lue en sens inverse après la recherche `CPIR` de `04:5A6Fh`) :
 
+![TRACE](images/30_trace.png)
+
+*TRACE sur `y1=sin x` : le curseur suit la courbe, ses coordonnées s'écrivent en bas en petite police.*
+
 | Code | Article | Opération | Code | Article | Opération |
 |---|---|---|---|---|---|
 | `FEF1h` | `TRACE` | `51h` | `FEE9h` | `ROOT` | `53h` |
@@ -154,6 +158,10 @@ Ces opérations partent de la première colonne, à partir de la colonne du mili
 ## Le tracé en mode fonction
 
 Après l'effacement du tampon, le retracé (`04:7116h`, suite en `04:71EAh`) remet à zéro le bit 6 du premier octet de chaque nombre de la mémoire de zoom, des fenêtres des quatre modes, des réglages de la table et de `dTime`, `fldRes`, `EStep` (`04:71FEh` à `7232h`, routine `7E39h`). Il range `FFh` en `CEC0h`, le compteur des motifs de hachure.
+
+<img src="images/30_equation.png" alt="Équation y1" width="256"> <img src="images/30_graphe.png" alt="Tracé de sin x" width="256">
+
+*L'éditeur des équations avec `y1=sin x`, puis son tracé dans la fenêtre standard.*
 
 Les équations sont prises une à une : `C559h` garde le numéro de l'équation en cours, et `04:7D0Eh` passe à la suivante parmi celles qui sont sélectionnées (`2F06h`) ; zéro marque la fin. Pour chacune :
 
