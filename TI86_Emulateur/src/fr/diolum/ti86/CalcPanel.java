@@ -49,6 +49,8 @@ public final class CalcPanel extends JComponent {
     public volatile boolean gray = true;
     /** Couleurs de l'afficheur a cristaux liquides : fond vert gris, points presque noirs. */
     static final int LCD_BG = 0xA3AA97, LCD_OFF = 0x979D8B, LCD_INK = 0x1B201B;
+    /** Largeur, en points de l'afficheur, de la bande vide entre les points et le bord de la vitre. */
+    static final int MARGE = 2;
 
     public CalcPanel(TI86 m) {
         this.m = m;
@@ -252,7 +254,14 @@ public final class CalcPanel extends JComponent {
         shownState = (on ? 1 : 0) | m.contrast() << 1 | base << 8;
         if (!on) for (int i = 0; i < 1024; i++) shown[i] = m.ram[base + i];
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-        g.drawImage(lcd, (int) (ox + LCD.x * s), (int) (LCD.y * s), (int) (LCD.width * s), (int) (LCD.height * s), null);
+        // comme sur la vraie calculatrice, les points ne vont pas jusqu'au bord de la vitre :
+        // une marge vide de MARGE points entoure les 128 x 64 points de l'afficheur
+        double ux = LCD.width / (128.0 + 2 * MARGE), uy = LCD.height / (64.0 + 2 * MARGE);
+        g.setColor(new Color(on ? LCD_BG : LCD_OFF));
+        g.fillRect((int) (ox + LCD.x * s), (int) (LCD.y * s), (int) (LCD.width * s), (int) (LCD.height * s));
+        int ix = (int) Math.round(ox + (LCD.x + MARGE * ux) * s), iy = (int) Math.round((LCD.y + MARGE * uy) * s);
+        int iw = (int) Math.round(ox + (LCD.x + (128 + MARGE) * ux) * s) - ix, ih = (int) Math.round((LCD.y + (64 + MARGE) * uy) * s) - iy;
+        g.drawImage(lcd, ix, iy, iw, ih, null);
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         boolean col = isColor();
         for (int i = 0; i < KEYS.length; i++) {

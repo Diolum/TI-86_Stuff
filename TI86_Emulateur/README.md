@@ -20,7 +20,7 @@ L'option `--essai image.png` démarre la ROM sans fenêtre, appuie sur ON, tape 
 
 ## La fenêtre
 
-À gauche, la calculatrice : la face avant aux couleurs de la vraie TI-86 (boîtier noir mat, tour de l'écran noir brillant, touches noires, chiffres et croix directionnelle gris foncé, touche 2nd orange pâle, touche ALPHA bleu gris, fonctions de 2nd en orange et lettres d'ALPHA en bleu au-dessus des touches), avec l'écran de 128 x 64 points à la place de l'écran dessiné, en points sombres sur fond vert gris comme un afficheur à cristaux liquides. Au centre, six onglets. À droite, les registres du processeur.
+À gauche, la calculatrice : la face avant aux couleurs de la vraie TI-86 (boîtier noir mat, tour de l'écran noir brillant, touches noires, chiffres et croix directionnelle gris foncé, touche 2nd orange pâle, touche ALPHA bleu gris, fonctions de 2nd en orange et lettres d'ALPHA en bleu au-dessus des touches), avec l'écran de 128 x 64 points à la place de l'écran dessiné, en points sombres sur fond vert gris comme un afficheur à cristaux liquides. Comme sur la vraie calculatrice, les points ne vont pas jusqu'au bord de la vitre : une bande vide, large de deux points, les entoure. Au centre, six onglets. À droite, les registres du processeur.
 
 La calculatrice garde sa taille quand la fenêtre change de taille ; si la fenêtre est trop basse, sa colonne défile. Le menu Affichage choisit la taille (de 40 à 100 % du dessin) et revient au dessin noir et blanc de la notice. L'écran est redessiné dès que son contenu change, que la souris soit sur la calculatrice ou non.
 
@@ -196,7 +196,7 @@ Aucune routine de la ROM n'est reconnue ni remplacée : tout passe par le proces
 
 ## Face avant en couleur
 
-Le dessin en couleur (`res/fr/diolum/ti86/ti86_face_couleur.png`) est tiré du dessin de la notice par `outils/colorise_face.py` (Python 3, avec numpy, scipy, Pillow et OpenCV), d'après une photo de la calculatrice : boîtier noir mat, tour de l'écran noir brillant, touches noires, chiffres, point, (-) et croix directionnelle gris foncé, 2nd orange pâle et ALPHA bleu gris ; au-dessus des touches, les fonctions de 2nd (dont M1 à M5 et alpha) sont en orange, de la teinte de la touche 2nd, et les lettres d'ALPHA en bleu, de la teinte de la touche ALPHA. Le script reconnaît chaque touche par sa place dans le dessin et sépare, au-dessus d'elle, la fonction de 2nd (à gauche) de la lettre d'ALPHA (le dernier mot court, à droite).
+Le dessin en couleur (`res/fr/diolum/ti86/ti86_face_couleur.png`) est tiré du dessin de la notice par `outils/colorise_face.py` (Python 3, avec numpy, scipy et Pillow), d'après une photo de la calculatrice : boîtier noir mat, tour de l'écran noir brillant, touches noires, chiffres, point, (-) et croix directionnelle gris foncé, 2nd orange pâle et ALPHA bleu gris ; au-dessus des touches, les fonctions de 2nd (dont M1 à M5 et alpha) sont en orange, de la teinte de la touche 2nd, et les lettres d'ALPHA en bleu, de la teinte de la touche ALPHA. Le script reconnaît chaque touche par sa place dans le dessin et sépare, au-dessus d'elle, la fonction de 2nd (à gauche) de la lettre d'ALPHA (le dernier mot court, à droite). Le boîtier est colorié jusqu'au trait du contour, coins arrondis compris, et rien n'est peint au-dehors. Le trait du haut, presque effacé au milieu du dessin de la notice, a été redessiné dans `ti86_face.png`.
 
 ## Étiquettes et notes
 
