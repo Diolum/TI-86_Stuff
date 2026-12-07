@@ -191,3 +191,6 @@ La routine `08:4C20h` reçoit dans A le type de la base. Elle mesure d'abord la 
 12. Avec le bit 7 seulement, les styles terminent le rappel : 50 octets vers `CEEFh`, `CF21h` ou `CF53h`, ou 5 octets vers `CF85h` (`08:4F54h`).
 
 Pour la base `GA` décrite plus haut, rappelée sur ses propres équations, le nombre d'équations est à la position 72 et les équations rangées occupent 145 - 72 - 50 = 23 octets. Les trois équations, de numéros 1 à 3, en demandent 3 × 7 de plus : la place demandée est de 44 octets. Les équations en place ont 14 octets de jetons, plus 3 × 10 octets : la place libérée est aussi de 44 octets.
+
+---
+[Sommaire](README.md) | [Précédent](26_menus.md) | [Suivant](28_conversions_d_unites.md)

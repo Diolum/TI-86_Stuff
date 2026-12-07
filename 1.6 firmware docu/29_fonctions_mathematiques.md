@@ -145,3 +145,6 @@ Une base négative demande plus de soin. L'exposant, ou son inverse s'il est inf
 Le signe une fois réglé, la base est rendue positive (`0A:50E4h`) et le calcul choisit sa méthode d'après l'exposant (`0A:50F8h` à `510Eh`). Un exposant entier de 1 à 99 est traité par multiplications successives : le nombre lui-même, lu en décimal codé binaire dans la mantisse, sert de compteur, et la base est multipliée n - 1 fois (`0A:511Dh` à `5122h`, l'instruction `DAA` corrigeant le décompte en décimal). Tout autre exposant, négatif, non entier ou au moins égal à 100, passe par le logarithme et l'exponentielle (`0A:5126h` à `513Eh`). 2^10 demande ainsi 9 multiplications et 2^99 en demande 98, tandis que 2^100 et 2^2,5 prennent l'autre chemin.
 
 Les arrondis des produits s'accumulent : 2^99 donne 6,3382530011412 × 10^29, alors que la valeur exacte arrondie à 14 chiffres est 6,3382530011411 × 10^29. Sur les 12 chiffres affichés, l'écart ne se voit pas.
+
+---
+[Sommaire](README.md) | [Précédent](28_conversions_d_unites.md) | [Suivant](30_graphique.md)

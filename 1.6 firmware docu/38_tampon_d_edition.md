@@ -82,3 +82,6 @@ Sa routine des touches (`0A:5712h`) répartit les touches d'édition comme dans 
 ## Voir aussi
 
 Le bit 3 de `(IY+1)`, qui détourne les flèches de l'écran de calcul vers le défilement du dernier résultat, est décrit au [chapitre 36](36_ecran_de_calcul.md).
+
+---
+[Sommaire](README.md) | [Précédent](37_ecrans_et_editeurs.md) | [Suivant](39_code_non_atteint.md)

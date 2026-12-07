@@ -118,3 +118,6 @@ Le chapitre 22 liste les 747 cases que le code désigne par leur adresse, avec l
 
 - La structure interne des tables rangées en « autres données » (8 099 octets, dont une partie des définitions de menus de la page 01h) : chaque octet est listé, mais les champs ne sont pas nommés.
 - Le rôle de la plupart des cases de RAM sans nom officiel : on sait qui les lit et qui les écrit, pas toujours ce qu'elles veulent dire.
+
+---
+[Sommaire](README.md) | [Précédent](19_points_a_verifier.md) | [Suivant](21_carte_de_la_rom.md)

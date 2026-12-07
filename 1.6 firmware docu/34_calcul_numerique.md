@@ -198,3 +198,6 @@ Le même suivi depuis la page 02h rattache plusieurs fonctions à une routine de
 | `^` | `_YTOX` (`5057h`) | `ˣ√` | `5048h` |
 
 Les fonctions trigonométriques, logarithmes et exponentielles appellent les routines publiées de la même page (`_SIN`, `_LNX`, `_ETOX`...), décrites au [chapitre 29](29_fonctions_mathematiques.md). `randM` appelle `_RANDOM`, et `pEval` passe par `06:5258h`.
+
+---
+[Sommaire](README.md) | [Précédent](33_statistiques.md) | [Suivant](35_calcul_selon_les_types.md)

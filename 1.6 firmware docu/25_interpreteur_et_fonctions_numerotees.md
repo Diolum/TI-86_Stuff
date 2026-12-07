@@ -472,3 +472,6 @@ Les fonctions `05h` et `06h` de la page 03h sont les deux routines de lecture du
 ## Points non établis
 
 Le rôle des 86 fonctions numérotées est relevé. Les calculs de la page 02h sont situés jeton par jeton, sans description de chacun. La table `6633h`, indexée par le type de variable, est au [chapitre 27](27_variables.md).
+
+---
+[Sommaire](README.md) | [Précédent](24_contextes_erreurs_et_nombres.md) | [Suivant](26_menus.md)

@@ -148,3 +148,6 @@ Voir aussi : [chapitre 7, pilotes de l'écran](07_ecran_et_contraste.md).
 ## Du schéma au code
 
 Plusieurs blocs se retrouvent directement dans le code de la ROM : le clavier (port 1, [chapitre 5](05_clavier.md)), le détecteur de piles lu comme une touche ([chapitre 6](06_alimentation_et_piles.md)), le contraste (port 2, [chapitre 7](07_ecran_et_contraste.md)), le port link (port 7, [chapitre 8](08_port_link.md)) et la sélection de la mémoire ([chapitre 2](02_memoire_et_pagination.md)). Le rôle de chaque composant est repris en tableau au [chapitre 15](15_composants_et_pistes.md), et les points que le schéma ne tranche pas sont au [chapitre 19](19_points_a_verifier.md).
+
+---
+[Sommaire](README.md) | [Précédent](30_graphique.md) | [Suivant](32_affichage_du_texte.md)

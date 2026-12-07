@@ -1,6 +1,6 @@
 # 40. Programmes : écriture, rangement, transfert et applications
 
-[Sommaire](README.md) | [Précédent](39_code_non_atteint.md)
+[Sommaire](README.md) | [Précédent](39_code_non_atteint.md) | [Suivant](41_curiosites.md)
 
 Un programme de TI-86 n'a pas la même forme quand on l'écrit et quand il tourne : il est rangé comme du texte après chaque modification, puis converti en jetons à son premier lancement. Le câble le transporte sous la forme où il se trouve. Les applications de Texas Instruments ajoutent par-dessus leurs menus et leurs fonctions, sans toucher à la ROM. Les mécanismes de base sont décrits ailleurs : mémoire et pages au [chapitre 20](20_carte_de_la_memoire.md), variables au [chapitre 27](27_variables.md), tampon d'édition au [chapitre 38](38_tampon_d_edition.md), paquets du câble au [chapitre 8](08_port_link.md), programmes au nom réservé au [chapitre 17](17_extensions_et_programmes_officiels.md).
 
@@ -374,4 +374,4 @@ Les scripts tapent des exemples simples, que l'on voit défiler :
 Le programme `REMOVE` décrit plus haut défait l'installation : il met à zéro les octets `(IY+23h)` et `(IY+24h)`, ce qui coupe les deux routines et `√KEY`. Les variables restent, mais elles se suppriment de nouveau normalement.
 
 ---
-[Sommaire](README.md) | [Précédent](39_code_non_atteint.md)
+[Sommaire](README.md) | [Précédent](39_code_non_atteint.md) | [Suivant](41_curiosites.md)

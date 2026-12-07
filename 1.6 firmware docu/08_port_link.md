@@ -81,7 +81,7 @@ Chaque paquet est suivi d'un ACK de l'autre côté. Les trois dialogues courants
 4. récepteur : ACK ;
 5. émetteur : EOT quand il n'a plus rien à envoyer.
 
-<img src="images/08_link.png" alt="Menu LINK" width="256"> <img src="images/08_link_send.png" alt="Menu SEND" width="256">
+![Menus LINK et SEND](images/08_menus_link.png)
 
 *2nd LINK : le menu `SEND`, `RECV`, `SND85`, puis, sous `SEND`, le choix de ce qu'il faut envoyer.*
 

@@ -169,7 +169,7 @@ La routine des touches de l'éditeur de vecteurs, `0C:5F36h`, ne traite elle-mê
 
 Six éléments tiennent à l'écran. Une flèche ↓ devant le dernier ou ↑ devant le premier signale les éléments cachés, et la liste défile avec le curseur : `V = [1,2]` portée à 9 montre `e1` à `e6`, puis `e4` à `e9` quand le curseur atteint `e9`.
 
-<img src="images/37_vecteur_1.png" alt="Vecteur, début" width="256"> <img src="images/37_vecteur_2.png" alt="Vecteur, fin" width="256">
+![Vecteur de 9 éléments, début et fin](images/37_vecteur.png)
 
 *Un vecteur de 9 éléments : `e1` à `e6` avec la flèche ↓, puis `e4` à `e9` avec la flèche ↑ quand le curseur atteint `e9`.*
 
@@ -294,3 +294,6 @@ Pour les tracés statistiques, la table `01:702Dh` donne l'adresse de la liste d
 Au-dessus de la première équation, l'éditeur des équations du graphe montre `Plot1`, `Plot2` et `Plot3` (textes `284Fh` et suivants). Quand la flèche haut est pressée sur la première ligne, la routine des touches de l'éditeur (`0C:614Eh`) passe la main à l'écran de descripteur `0B:666Bh`, installé par `0B:6656h` (relais `2996h`).
 
 Cet écran suit le modèle des écrans de réglages, avec des articles de 10 octets au lieu de 17 : trois articles à partir de `0B:73A8h`, un par tracé (`0B:6735h` pose la liste, `0B:673Ch` calcule l'adresse de l'article courant). Les octets 0 à 3 donnent les voisins pour les flèches, la flèche bas valant `FFh`, qui fait sortir de la ligne (`0B:66C7h`), et les octets 4 et 5 la position du libellé. L'octet 8, divisé par deux, donne le décalage de l'octet de marche du tracé à partir de `C86Bh` : `C888h`, `C8A5h` et `C8C2h`, les mêmes que pour l'écran des réglages d'un tracé (plus haut). La touche ENTER, ou le code `A2h`, inverse le bit 0 de cet octet (`0B:6684h`) : le tracé passe de marche à arrêt ou l'inverse. Quand le bit 7 de l'octet d'options est mis, ce qui est le cas des trois articles, le bit 1 de `(IY+21)` est levé (`0B:668Bh`).
+
+---
+[Sommaire](README.md) | [Précédent](36_ecran_de_calcul.md) | [Suivant](38_tampon_d_edition.md)

@@ -82,6 +82,16 @@ Avant de lire ces octets, le chargeur convertit en jetons un programme encore ra
 
 Un second octet égal à `29h` mène à une erreur (`0EB0h`) dont le message n'est pas relevé.
 
+## Sortir autrement que par `RET`
+
+Un programme qui se termine par `RET` revient à l'interpréteur, qui écrit « Done ». Trois autres sorties servent dans les recettes du [chapitre 41](41_curiosites.md) :
+
+- `JP` vers une routine qui ne revient pas, comme la remise à l'écran de calcul (`056Eh` ou `0563h` selon la version, que le message caché utilise) ;
+- un menu ouvert juste avant le `RET` (entrée `49B8h`, menu de numéro A) : l'écran de calcul le garde à l'écran et en traite ensuite les cases ;
+- l'abandon complet : `LD SP,(C1D6h)` remet la pile du processeur comme le fait 2nd QUIT, puis `JP 4084h` entre dans la boucle des touches (`0285h`), qui ne revient jamais. C'est la seule façon de lancer un écran installé par une routine qui compte sur cette boucle, comme l'ancien éditeur des listes : appelé comme une routine depuis le programme, il ne rendrait pas la main.
+
+Pour atteindre une routine d'une autre page, l'entrée `4976h` (relais `291Bh`) sert de saut entre pages : placée derrière un `CALL`, elle lit les trois octets qui suivent (adresse, puis page), met la page en `4000h` et y saute, sans retour vers l'appelant. La page 13 (`0Dh`) doit être remise par le port 5 avant de revenir aux entrées système.
+
 ## Un exemple de Texas Instruments : demander une chaîne
 
 Le petit programme `strprmpt.asm` de Texas Instruments montre comment un programme assembleur fait travailler le système. Il tient en une dizaine d'appels :

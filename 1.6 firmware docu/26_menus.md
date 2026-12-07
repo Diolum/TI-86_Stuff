@@ -135,6 +135,16 @@ La routine `4872h` décide de ce qui est affiché. La rangée du bas montre le m
 
 Les rangées sont dessinées en petite police : celle du bas sur les lignes 56 à 63 de l'écran (mémoire `FF80h`), celle du haut sur les lignes 48 à 55 (`FF00h`). Le cadre des cases vient de deux dessins de la page 01h, en `4DF8h` et `4E18h`. Un masque de cinq bits choisit pour chaque case entre deux aspects : dans la rangée du bas, les cinq cases ont le même, sauf quand le bit 0 de `(IY+27)` est mis, où seule la case choisie le garde ; dans la rangée du haut, seule la case qui a ouvert le menu du bas le reçoit. Quand le menu compte plus de cinq articles au-delà de la position affichée, une petite flèche est ajoutée à droite de la rangée du bas (dessin `4995h`, bit 5 de `(IY+17)`).
 
+### Le menu des lettres A à F
+
+La routine `481Fh`, qui remplit les tampons de rangée, contient une exception. Quand la définition à afficher est celle du menu `0Dh` (`5042h` : `B`, `C`, `D`, `E`, `F`) et que la pile 1 porte au moins un menu (`C20Fh` non nul), elle écrit à sa place, dans la pile, l'adresse `504Eh` (`483Dh`). Cette définition de dix cases, que la table des numéros ne désigne pas, se lit `A-B`, `C`, `D`, `E`, `F`, puis `A`, `B`, `C`, `D`, `E-F` ; les cases `A-B` et `E-F` sont des articles de genre 4 qui sautent à la routine de la touche MORE (`01:6806h`).
+
+Sur l'écran de calcul, la pile 1 est vide : 2nd BASE, puis `A-F`, laisse le menu `0Ch` dans la rangée du haut, avec la case `A` à la place de `A-F`, et `B` à `F` en bas. Dans l'éditeur de programmes, la rangée du haut garde le menu de l'éditeur : les six lettres passent alors par la définition de dix cases, cinq à la fois.
+
+![Le menu A-F dans l'éditeur de programmes](images/26_a_f.png)
+
+*Dans l'éditeur de programmes, 2nd BASE puis `A-F` : `A-B`, `C`, `D`, `E`, `F`, puis, après MORE, `A`, `B`, `C`, `D`, `E-F`.*
+
 ### Les touches
 
 Dans la boucle des touches de la page 0, les codes `kF1` à `kF5` (`C2h` à `C6h`) choisissent une case de la rangée du bas, `kF6` à `kF10` (`C7h` à `CBh`) une case de la rangée du haut. Le numéro de case, de 1 à 10, est rangé en `C1FEh`, et l'adresse de l'article est lue dans les tampons (`0329h`).
@@ -330,3 +340,29 @@ Dans le tableau, une case vide est notée par un point, un article qui n'est pas
 | `89h` | `518Bh` | `03h` | `TABLE` |
 | `8Ah` | `5645h` | `00h` | `MATRX` · `LIST` · `VECTR` · `REAL` · `CPLX` · `CONS` · `PIC` · `STRNG` |
 | `8Bh` | `53E3h` | `08h` | `Plot1` · `Plot2` · `Plot3` · `PlOn` · `PlOff` |
+
+
+### Les 140 menus à l'écran
+
+Les planches suivantes montrent chaque menu ouvert sur l'écran de calcul par son numéro, avec le programme `OUVRE` du [chapitre 41](41_curiosites.md). Seule la rangée du bas est reproduite, avec ses cinq premières cases ; la flèche à droite signale des cases au-delà de la cinquième. Les menus de noms (`1Ah`, `1Dh`, `23h`, `29h`, `2Ah`, `64h`, `69h`, `6Ah`) montrent les variables présentes, ici les deux programmes du relevé ; `36h` et `5Ah` proposent `xStat`, `yStat` et `fStat` même sans liste.
+
+![Menus 00h à 2Fh](images/26_menus_1.png)
+
+![Menus 30h à 5Fh](images/26_menus_2.png)
+
+![Menus 60h à 8Bh](images/26_menus_3.png)
+
+### Les menus de la génération précédente
+
+Trois menus ne sont ouverts que par des écrans que rien n'atteint ([chapitre 39](39_code_non_atteint.md)) :
+
+| Menu | Cases | Ouvert par |
+|---|---|---|
+| `35h` | `CALC`, `EDIT`, `DRAW`, `FCST` | `06:6AD8h` (écran de calcul statistique abandonné) et `06:7585h` (ancien éditeur des listes) |
+| `37h` | les commandes de régression, de `OneVar` à `StReg`, sans `ShwSt` | `06:6B2Dh` (écran de calcul statistique abandonné) |
+| `38h` | `INSi`, `DELi`, `Sortx`, `Sorty`, `CLRxy` | `06:7557h` (ancien éditeur des listes) |
+
+Le menu `35h` reprend la disposition du menu STAT de la TI-85 ; celui de la TI-86 est le `34h`, et ses régressions sont dans le `3Ch`, qui ajoute `ShwSt`. Le menu `35h` est le seul chemin vers l'écran de calcul statistique abandonné : sa case `CALC` est un article de genre 1 qui l'installe (`06:6AC2h`). Le [chapitre 41](41_curiosites.md) donne le programme qui ouvre ces menus et décrit ce que font ces écrans.
+
+---
+[Sommaire](README.md) | [Précédent](25_interpreteur_et_fonctions_numerotees.md) | [Suivant](27_variables.md)

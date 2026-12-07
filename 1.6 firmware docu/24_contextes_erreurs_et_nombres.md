@@ -238,3 +238,6 @@ Un nombre complexe passe par `07:51E0h`, qui écrit les deux parties séparées 
 Tous les calculs passent par six registres de 11 octets, nommés `_OP1` à `_OP6` par Texas Instruments et placés de `C089h` à `C0CAh`. Un registre reçoit un nombre de 10 octets. Le onzième prolonge la mantisse de deux chiffres pendant certains calculs : la boucle de la division (`0A:42CAh`) compare et soustrait les mantisses avec cet octet, et produit 15 chiffres, ou 16 quand le bit 6 de `(IY+14)` est mis. La routine `0A:5040h` remet à zéro celui de OP1 et de OP2, et la mise en texte d'un nombre efface celui de OP1 (`07:4FB8h`). `_RNDGUARD` (`0A:4459h`, relais `3800h`) ramène l'exposant de OP1 à 0, arrondit à 11 décimales puis remet l'exposant : le nombre garde 12 chiffres significatifs, autant que l'écran en montre.
 
 `_OP1` sert aussi à nommer une variable. La recherche d'une variable (`RST 10h`) attend la longueur du nom en `C08Ah` et ses caractères à partir de `C08Bh`. Elle rend le type de la variable en `C089h` et l'adresse de ses données dans B, D et E.
+
+---
+[Sommaire](README.md) | [Précédent](23_drapeaux_systeme.md) | [Suivant](25_interpreteur_et_fonctions_numerotees.md)

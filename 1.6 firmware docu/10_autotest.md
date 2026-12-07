@@ -37,7 +37,7 @@ Chaque étape attend une touche :
 
 Une touche qui rend le code 0 à `_getkey` passe directement à la fin de cette étape (`7E2Ch`).
 
-<img src="images/10_noir.png" alt="Noir" width="256"> <img src="images/10_blanc.png" alt="Blanc" width="256"> <img src="images/10_damier.png" alt="Damier" width="256"> <img src="images/10_bandes.png" alt="Bandes" width="256"> <img src="images/10_contraste.png" alt="Bandes verticales" width="256">
+![Les cinq images du test de l'écran](images/10_ecrans.png)
 
 *Les cinq images de l'étape : noir, blanc, damier fin, bandes horizontales, bandes verticales pendant le balayage du contraste.*
 

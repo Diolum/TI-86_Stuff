@@ -27,14 +27,14 @@ Plusieurs tables, placées entre deux routines, se lisent aussi comme des instru
 - `0A:67DFh` : les onze types de variables (`REAL`, `CPLX`, `LIST`, `VECT`, `MATR`, `STRN`, `EQU`, `CONS`, `PRGM`, `GDB`, `PIC`), chacun avec un décalage ;
 - `0A:5A62h` : les adresses des coefficients `e` à `a` du bloc statistique, lues à rebours ;
 - `00:1AF9h`, `09:5402h`, `0B:742Eh` : des fins de textes ;
-- `01:6806h` : deux articles de genre 4 (`A-B` et `E-F`, qui mènent à la routine de la touche MORE) d'une définition de menu de dix cases, en `01:504Eh`, que la table des numéros de menu ne désigne pas.
+- `01:6806h` : deux articles de genre 4 (`A-B` et `E-F`, qui mènent à la routine de la touche MORE) d'une définition de menu de dix cases, en `01:504Eh`, que la table des numéros de menu ne désigne pas. Le système s'en sert pourtant : quand la définition du menu `0Dh` (`5042h`) doit être affichée alors que la pile 1 porte un menu, `01:483Dh` écrit `504Eh` à sa place dans la pile. C'est le menu des lettres A à F dans l'éditeur de programmes ([chapitre 26](26_menus.md)).
 
 ## Ce qui reste
 
 Les 75 zones restantes se répartissent en quelques familles.
 
-- Le vieil éditeur des listes statistiques (15 zones, 711 octets, de `06:7391h` à `06:7BB5h`). Son installation (`06:7394h`) pose le descripteur `06:7420h`, et ses routines ouvrent les menus `36h` et `38h`. Rien n'appelle ces routines ; quelques morceaux de la même région sont atteints par ailleurs (`06:739Dh` depuis `06:6AD0h`).
-- Des routines complètes, de la première instruction au `RET`, qu'aucune instruction ni aucune table ne désigne. La plus curieuse est `00:1ADBh`, qui écrit « Willy DO BE DO BE DO » au haut de l'écran, attend un moment et revient à l'écran de calcul.
+- Le vieil éditeur des listes statistiques (15 zones, 711 octets, de `06:7391h` à `06:7BB5h`). Son installation (`06:7394h`) pose le descripteur `06:7420h`, et ses routines ouvrent les menus `36h` et `38h`. Rien n'appelle ces routines ; quelques morceaux de la même région sont atteints par ailleurs (`06:739Dh` depuis `06:6AD0h`). Appelé comme une routine par un programme, `06:7391h` affiche un écran de l'ancienne génération (invites « xlist Name=xStat » et « ylist Name=yStat », menu `CALC`, `EDIT`, `DRAW`, `FCST`), puis la calculatrice ne répond plus aux touches. Lancé en repartant de la boucle des touches, il accepte les deux noms, puis s'arrête sur « list length mismatch » ([chapitre 41](41_curiosites.md)). L'écran de calcul statistique de la même génération (`06:6AC2h`) s'atteint par la case `CALC` du menu `35h`, qu'un programme de six octets affiche.
+- Des routines complètes, de la première instruction au `RET`, qu'aucune instruction ni aucune table ne désigne. La plus curieuse est `00:1ADBh`, qui écrit « Willy DO BE DO BE DO » sur la quatrième ligne de l'écran, attend un moment et revient à l'écran de calcul. Un programme de trois octets tapé sur la calculatrice la lance ([chapitre 41](41_curiosites.md)).
 - Des entrées voisines : quelques octets placés juste après un `RET` ou un saut, qui chargent un registre puis rejoignent une routine utilisée. Ce sont des variantes d'une famille d'entrées dont les autres servent, par exemple en page 05h autour de `689Ch` et `6922h`, où chaque entrée fixe un décalage dans C.
 - Des branches de chaînes de tests : une suite de comparaisons de codes de touche que la chaîne réellement parcourue ne rejoint pas (pages 01h, 0Bh et 0Ch).
 - Quelques morceaux du chargeur flash de la page 0Fh.
@@ -43,7 +43,7 @@ Le tableau donne chaque zone, sa taille, ce qui la précède immédiatement, ses
 
 | Zone | Octets | Avant | Premières instructions | Nature |
 |---|---|---|---|---|
-| 00:1ADB | 30 | `RET` | `CALL 3DCA` ; `LD HL,0003` ; `LD (C00F),HL` ; `LD HL,1AF9` ... | routine complète : efface l'écran, écrit « Willy DO BE DO BE DO » ligne 0, colonne 3, attend environ 5 × 65 535 tours, puis revient à l'écran de calcul (`056Eh`) |
+| 00:1ADB | 30 | `RET` | `CALL 3DCA` ; `LD HL,0003` ; `LD (C00F),HL` ; `LD HL,1AF9` ... | routine complète : efface l'écran, écrit « Willy DO BE DO BE DO » ligne 3, colonne 0 (`LD HL,0003` range 3 dans `_curRow` et 0 dans `_curCol`), attend environ 5 × 65 535 tours, puis revient à l'écran de calcul (`056Eh`) |
 | 01:42CE | 23 | `RET` | `CALL 122C` ; `LD HL,(C1FB)` ; `LD A,03` ; `CP (HL)` ... | routine complète : appelle `122Ch`, vérifie que l'octet désigné par `C1FBh` vaut 3, puis recopie un octet vers OP1 |
 | 01:4623 | 50 | `RET` | `CP 1A` ; `JR NZ,462D` ; `LD HL,(C00F)` ; `PUSH HL` ... | branche d'une chaîne de tests de codes de touche, que la chaîne utilisée ne rejoint pas |
 | 01:7986 | 12 | `RET` | `LD HL,(C00F)` ; `PUSH HL` ; `SUB A` ; `LD (C010),A` ... | entrée voisine de `7976h` : garde la position du curseur, colonne 0, B = 20 |
@@ -122,3 +122,6 @@ Le tableau donne chaque zone, sa taille, ce qui la précède immédiatement, ses
 ## Portée de la recherche
 
 Pour chacune de ces zones, l'absence de référence vaut pour les formes d'adresses que le parcours sait lire : appels, sauts, relais, tables de mots, adresses chargées puis exécutées ou empilées. Une adresse calculée (une base plus un décalage) ou fabriquée octet par octet échapperait à cette recherche. Rien n'appelant ces routines, leur rôle ne se lit que dans leurs instructions : aucun appel ne dit ce qu'elles reçoivent ni ce qu'on attend d'elles.
+
+---
+[Sommaire](README.md) | [Précédent](38_tampon_d_edition.md) | [Suivant](40_programmes_et_applications.md)

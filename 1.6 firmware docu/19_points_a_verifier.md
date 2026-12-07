@@ -80,3 +80,6 @@ Condensateurs mesurés (relevé manuscrit, composants dessoudés) : C1 127 nF, C
 Résistances : les marquages lisibles sur la photo confirment le schéma (R7 près de U1 : 3013, soit 301 k ; R7 près de U4 : 8252, soit 82,5 k ; R28 : 39x). R9 et S4 sont à 0 ohm, sur la photo comme sur le prototype, et R2 vaut 470 ohms.
 
 La sérigraphie porte deux fois le repère R7. Dans le schéma, la résistance de 301 k placée près de U1 est nommée R7b.
+
+---
+[Sommaire](README.md) | [Précédent](18_index_des_routines.md) | [Suivant](20_carte_de_la_memoire.md)

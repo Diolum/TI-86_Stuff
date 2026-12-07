@@ -27,7 +27,7 @@ Tant que la marque est là, les flèches ne déplacent plus le curseur de la lig
 
 Une liste de douze nombres, `{1234.5678 2469.1356 …}`, s'affiche d'abord sous la forme `{1234.5678 2469.1356 …`. Après quatre appuis sur la flèche droite, la ligne devient `….5678 2469.1356 370…` : quatre caractères sont passés à gauche, et les deux bords portent le signe de la suite cachée.
 
-<img src="images/36_liste_1.png" alt="Liste tronquée" width="256"> <img src="images/36_liste_2.png" alt="Liste décalée" width="256">
+![Liste tronquée puis décalée](images/36_liste.png)
 
 *La liste de l'exemple, puis la même ligne après quatre appuis sur la flèche droite.*
 
@@ -40,3 +40,6 @@ La touche de rappel de la dernière entrée (`kLastEnt`, code `77h`) passe par `
 ## Voir aussi
 
 Les lignes de l'écran des résultats statistiques et leur défilement sont décrits au [chapitre 33](33_statistiques.md). La mise en texte d'un nombre selon les modes d'affichage est décrite au [chapitre 24](24_contextes_erreurs_et_nombres.md).
+
+---
+[Sommaire](README.md) | [Précédent](35_calcul_selon_les_types.md) | [Suivant](37_ecrans_et_editeurs.md)

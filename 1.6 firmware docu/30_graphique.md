@@ -159,7 +159,7 @@ Ces opérations partent de la première colonne, à partir de la colonne du mili
 
 Après l'effacement du tampon, le retracé (`04:7116h`, suite en `04:71EAh`) remet à zéro le bit 6 du premier octet de chaque nombre de la mémoire de zoom, des fenêtres des quatre modes, des réglages de la table et de `dTime`, `fldRes`, `EStep` (`04:71FEh` à `7232h`, routine `7E39h`). Il range `FFh` en `CEC0h`, le compteur des motifs de hachure.
 
-<img src="images/30_equation.png" alt="Équation y1" width="256"> <img src="images/30_graphe.png" alt="Tracé de sin x" width="256">
+![Équation y1 et son tracé](images/30_equation_et_trace.png)
 
 *L'éditeur des équations avec `y1=sin x`, puis son tracé dans la fenêtre standard.*
 
@@ -467,3 +467,44 @@ Les opérations du menu `MATH` se déroulent en étapes de numéros consécutifs
 | `89h` (aucun article de menu) | `89h` « Left Bound? », `8Bh` « Right Bound? » |
 
 Avec `CoordOff`, l'invite reste seule sur la dernière ligne. Sinon elle s'écrit au-dessus des coordonnées du point courant, qui restent visibles : sur la ligne du dessus en mode fonction, une ligne plus haut encore en modes paramétrique et polaire, où la ligne du dessus porte `t=` ou `θ=` (`04:4A29h` à `04:4A51h`).
+
+
+## Les images
+
+Les images se rangent par `StPic` et se rappellent par `RcPic`, ou par les cases `STPIC` et `RCPIC` du menu DRAW du graphe. Le rangement et le rappel sont en page 08h.
+
+### Ce qui est rangé
+
+Une image est la copie des 63 premières lignes du tampon du graphe `_plotSScreen` (`C9FAh`). Chaque ligne compte 128 points sur 16 octets, un bit par point, le bit de poids fort à gauche, comme dans la mémoire de l'écran ([chapitre 7](07_ecran_et_contraste.md)). 63 lignes de 16 octets font 1 008 octets ; la 64e ligne du tampon, la plus basse, n'est pas gardée.
+
+La variable est de type `11h`. Son nom, de 8 caractères au plus, est dans la table des variables ; ses données commencent par leur taille, `03F0h`, sur 2 octets, et occupent 1 010 octets en tout ([chapitre 27](27_variables.md)). Un fichier `.86i`, envoyé ou reçu par le câble, transporte ces 1 010 octets.
+
+| Octets | Contenu |
+|---|---|
+| 0 et 1 | taille, `03F0h` (1 008), octet de poids faible en premier |
+| 2 à 17 | ligne 0, la plus haute : points 0 à 7 dans l'octet 2, le point 0 dans le bit 7 |
+| 18 à 33 | ligne 1 |
+| ... | ... |
+| 994 à 1009 | ligne 62 |
+
+### Le rangement (`08:49B6h`)
+
+La routine est atteinte par le relais `2ED0h` (entrée système `52ADh`), depuis la case `STPIC` (`04:5958h`) ou depuis le champ de directions des équations différentielles (`04:72CFh`, image `FldPic`).
+
+- Un nom inconnu fait créer la variable par `_CREATEPICT` (`1F7Dh`, entrée `473Bh`), qui réserve 1 008 octets de points.
+- Une variable du même nom garde sa place : `1FA2h` (entrée `4757h`) ajuste sa taille à 1 010 octets et met `11h` dans les bits bas de son octet de type. Avant cela, le graphe est marqué à retracer si le bit 6 de cet octet de type est mis (`00CCh`).
+- Les 1 008 octets sont copiés depuis `C9FAh` par le gestionnaire de mémoire (`_SET_ABS_DEST_ADDR`, `_SET_ABS_SRC_ADDR`, puis `_mm_ldir`) : la variable est rangée dans les pages de RAM, à une adresse sur 24 bits.
+
+### Le rappel (`08:49FBh`)
+
+La routine est atteinte par le relais `2ECAh` (entrée système `52B5h`), depuis la case `RCPIC` (`04:5936h`).
+
+- Un nom inconnu donne ERROR 14 UNDEFINED (`0EC0h`), une variable d'un autre type ERROR 10 DATA TYPE (`0EB0h`).
+- Le graphe est tracé d'abord s'il doit l'être (bit `graphdraw` de `(IY+3)`).
+- Chaque octet de l'image est combiné à l'octet correspondant du tampon par un OU (`08:4A26h` à `4A3Ah`), lu par `_GETB_AHL` et `_inc_ptr_ahl`, qui suivent l'adresse sur 24 bits d'une page de RAM à la suivante. Les points allumés de l'image s'ajoutent au tracé ; aucun point n'est éteint.
+- `_GRBUFCPY` recopie enfin le tampon à l'écran.
+
+La seconde moitié de cette routine, à partir de `08:4A19h`, sert seule par le relais `2DE0h` (entrée `52B9h`) : c'est ainsi que l'image `FldPic` est remise dans le tampon au retracé des équations différentielles (`04:72B0h`).
+
+---
+[Sommaire](README.md) | [Précédent](29_fonctions_mathematiques.md) | [Suivant](31_schema_electrique.md)

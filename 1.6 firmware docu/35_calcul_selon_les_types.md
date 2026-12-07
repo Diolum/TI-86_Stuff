@@ -234,3 +234,6 @@ Le code explique ces limites. `nPr`, `nCr`, `lcm` et `mod` passent par `4E61h`, 
 ## Où trouver les autres opérateurs
 
 Le [chapitre 25](25_interpreteur_et_fonctions_numerotees.md) donne, pour chaque jeton, l'adresse où commence son calcul en page 02h, et le [chapitre 34](34_calcul_numerique.md) les fonctions qui passent par les pages 05h et 0Ah. Dans `asm/page_02.asm`, chaque début de calcul porte le nom de son jeton, et les petites routines qui relancent un calcul avec un jeton fixé sont nommées d'après lui (« calcule + (jeton 60h, routine à 2 arguments) »).
+
+---
+[Sommaire](README.md) | [Précédent](34_calcul_numerique.md) | [Suivant](36_ecran_de_calcul.md)

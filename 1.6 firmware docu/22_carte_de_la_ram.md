@@ -792,3 +792,5 @@ Les accès indirects (par HL, par IX, par la pile) ne sont pas comptés : une zo
 | FFFEh |  | 0 | 0 | 2 | 0B |
 | FFFFh |  | 0 | 0 | 21 | 00, 04, 07, 09, 0B, 0F |
 
+---
+[Sommaire](README.md) | [Précédent](21_carte_de_la_rom.md) | [Suivant](23_drapeaux_systeme.md)

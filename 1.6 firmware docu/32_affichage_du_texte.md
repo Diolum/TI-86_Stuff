@@ -51,3 +51,6 @@ Le caractère va dans la mémoire de l'écran, ou dans le tampon graphique `_plo
 ## L'indicateur d'activité
 
 Pendant un calcul ou un programme, un petit motif tourne dans le coin en haut à droite. `_runindicon` (`78A2h`) lève `indicRun` (bit 0 de `(IY+18)`) et prépare deux cases : `C087h`, un compteur, et `C088h`, le motif. L'interruption d'horloge appelle `012Ah` tant que le drapeau est levé (`00A0h`). Tous les 28 appels, la routine fait tourner le motif d'un bit et l'écrit sur 8 lignes de la dernière colonne de points, le bit 0 des octets `FC0Fh`, `FC1Fh` et suivants. `_runindicoff` (`78BAh`) baisse le drapeau et efface cette colonne sur 9 lignes.
+
+---
+[Sommaire](README.md) | [Précédent](31_schema_electrique.md) | [Suivant](33_statistiques.md)
