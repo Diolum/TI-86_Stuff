@@ -33,7 +33,7 @@ Documentation tirée du désassemblage de la ROM prototype `ti86v16_flash.rom` e
 27. [Variables : types, création, recherche](27_variables.md)
 28. [Conversions d'unités](28_conversions_d_unites.md)
 29. [Fonctions mathématiques : constantes et tables](29_fonctions_mathematiques.md)
-30. [Graphique : tampon, points, lignes](30_graphique.md)
+30. [Graphique : tampon, points, lignes, images](30_graphique.md)
 31. [Le schéma électrique, bloc par bloc](31_schema_electrique.md)
 32. [Affichage du texte](32_affichage_du_texte.md)
 33. [Statistiques](33_statistiques.md)
