@@ -1,0 +1,1836 @@
+# Étiquettes de la ROM prototype ti86v16 (tirées du wiki TI86_wiki)
+CRC DC83123E
+RELAIS 28EE 291B
+R 00008 copie OP1 dans OP2
+R 0000B teste le bit 0 de (IY+7) : une valeur est-elle présente dans OP1
+R 00010 `_FINDSYM`
+R 00018 range OP1 sur la pile des valeurs
+R 00020 copie dans OP1 les 10 octets désignés par HL
+R 00033 charge dans HL le mot rangé à l'adresse HL
+R 000CC marque le graphe à retracer (graphdraw)
+R 0010D `_putc` ; avec A = 3Ah
+R 0012A fait tourner le motif de l'indicateur d'activité, une fois tous les 28 appels
+R 00170 à chaque interruption d'horloge : compteur d'attente C00Bh et compteur d'extinction automatique C009h
+R 00194 attend une interruption si le compteur C00Bh est à zéro
+R 0019B relance le compteur d'extinction automatique (A1h dans C00Ah)
+R 003E0 exécute un article de menu ou un enregistrement de touche selon son genre
+R 004B1 reprend un caractère de la file de touches C1C6h (retenue s'il y en a un)
+R 004DB range un caractère dans la file de 16 touches (C1C6h)
+R 00508 met de côté l'écran courant (routines, numéro, drapeaux, pile 1 des menus) avant d'ouvrir un écran par-dessus
+R 00527 rétablit l'écran mis de côté par 0508h et recalcule la place des menus
+R 00559 remplace l'enregistrement HL par celui dont l'adresse le précède, si son bit 7 est mis et que le bit 0 de (IY+9) l'est aussi
+R 0056E touche QUIT : pile du processeur remise à C1D6h, retour à l'écran de calcul ; reprise après une erreur, filets posés en 09:5315, 09:4A18
+R 005B4 reprise après une erreur : pile remise à C1D6h, ouverture du message d'erreur (écran 98h) ; reprise après une erreur, filets posés en 0B:47DF, 0B:4E1D, 0B:5131, 0B:60E1, 06:7C05, 0B:75A9 et 33 autres
+R 005CF ouvre l'écran d'un enregistrement de genre 1 : sortie de l'écran courant, mise de côté s'il est couvert, installation du nouveau
+R 006BB quitte le contexte d'écran courant (deux étapes)
+R 006CA appelle l'adresse 2 du contexte courant
+R 006D8 appelle l'adresse 3 du contexte courant
+R 006E6 appelle l'adresse 4 du contexte courant
+R 006EB appelle l'adresse 6 du contexte courant
+R 006FC appelle l'adresse 5 du contexte courant
+R 006FF appelle la routine HL dans la page du contexte courant
+R 0070E appelle l'adresse 1 du contexte courant (traitement d'une touche)
+R 0071D routine de contexte, rangée comme deuxième routine en 09:64AA
+R 0071F touche EXIT : passée à l'écran si le bit 7 de (IY+13) est mis, sinon retire un menu ou quitte l'écran
+R 0072F retire un menu ; sans menu, quitte l'écran courant ou revient à l'écran qu'il couvrait
+R 007AE quitte le graphe du solveur : bit 1 de (IY+8) remis, variable temporaire effacée, graphe à retracer
+R 007BC reprise après une erreur, filets posés en 00:0D47, 00:07BC
+R 007CB installe un contexte d'écran (variante)
+R 007D1 installe un contexte d'écran : copie le descripteur HL en C1A7h
+R 00B19 enregistrement INITC (écran 53h), exécuté aussi comme code : LD B,C, NOP, LD D,E, puis JP 3F6Eh
+R 00B25 enregistrement EDIT (écran 53h), exécuté aussi comme code : LD B,C, NOP, LD D,E, puis JP 3F6Eh
+R 00BD5 enregistrement QUIT (genre 4), exécuté aussi comme code : INC B, puis JP 056Eh
+R 00E00 vide la zone et les emplacements des applications installées (D621h = haut de la zone)
+R 00E84 lève l'erreur 35 « AXES »
+R 00E88 lève l'erreur 36 « FLD-ORDER »
+R 00E8C lève l'erreur 34 « STAT PLOT »
+R 00E90 lève l'erreur 1 « OVERFLOW »
+R 00E94 lève l'erreur 2 « DIV BY ZERO »
+R 00E98 lève l'erreur 3 « SINGULAR MAT »
+R 00E9C lève l'erreur 4 « DOMAIN »
+R 00EA0 lève l'erreur 5 « INCREMENT »
+R 00EA4 lève l'erreur 7 « SYNTAX »
+R 00EA8 lève l'erreur 8 « NUMBER BASE »
+R 00EAC lève l'erreur 9 « MODE »
+R 00EB0 lève l'erreur 10 « DATA TYPE »
+R 00EB4 lève l'erreur 11 « ARGUMENT »
+R 00EB8 lève l'erreur 12 « DIM MISMATCH »
+R 00EBC lève l'erreur 13 « DIMENSION »
+R 00EC0 lève l'erreur 14 « UNDEFINED »
+R 00EC4 lève l'erreur 15 « MEMORY »
+R 00ECD lève l'erreur 15 « MEMORY » ; reprise après une erreur, filets posés en 06:4BE1, 06:75DE, 0C:65D5, 0C:57B9, 0C:5B31, 06:5892
+R 00ED1 lève l'erreur 16 « RESERVED »
+R 00ED5 lève l'erreur 17 « INVALID »
+R 00ED9 lève l'erreur 18 « ILLEGAL NEST »
+R 00EDD lève l'erreur 19 « BOUND »
+R 00EE1 lève l'erreur 20 « GRAPH WINDOW »
+R 00EE5 lève l'erreur 21 « ZOOM »
+R 00EE9 lève l'erreur 6 « BREAK »
+R 00EED lève l'erreur 23 « STAT »
+R 00EF1 lève l'erreur 24 « CONVERSION »
+R 00EF5 lève l'erreur 25 « SOLVER »
+R 00EF9 lève l'erreur 27 « NO SIGN CHNG »
+R 00EFD lève l'erreur 28 « ITERATIONS »
+R 00F01 lève l'erreur 29 « BAD GUESS »
+R 00F05 lève l'erreur 30 « DIF EQ SETUP »
+R 00F09 lève l'erreur 32 « POLY »
+R 00F0D lève l'erreur 33 « TOL NOT MET »
+R 00F11 lève l'erreur 37 « LINK »
+R 00F13 lève l'erreur A
+R 00F16 lève de nouveau l'erreur notée en C381h
+R 00F40 routine de contexte, rangée comme cinquième routine en 04:4D88
+R 00F41 pose un filet d'erreur, reprise en HL
+R 00F67 retire le dernier filet d'erreur
+R 00FB1 copie 10 octets de 0F9Dh à l'adresse donnée par DE
+R 00FB7 copie 10 octets de 0FA7h à l'adresse donnée par DE
+R 00FBD multiplie HL par 10 ; retenue si le résultat dépasse 16 bits ; HL = HL × 10
+R 00FD1 rend le type de la variable nommée dans OP1 : (C089h) masqué par 1Fh
+R 0108A copie dans OP4 les 11 octets désignés par HL
+R 010AD copie 11 octets de OP1 à l'adresse donnée par DE
+R 010CD copie dans OP2 les 11 octets désignés par HL
+R 01101 copie dans OP5 les 11 octets désignés par HL
+R 01111 copie dans OP6 les 11 octets désignés par HL
+R 0113B copie 8 octets de OP2+3 vers OP4+3
+R 01143 copie 8 octets de OP1+3 vers OP4+3
+R 0114B copie 8 octets de OP4+3 vers OP1+3
+R 01150 copie 8 octets de OP2+3 vers OP1+3
+R 01158 copie 7 octets de OP3+3 vers OP2+3
+R 01160 copie 7 octets de OP5+3 vers OP1+3
+R 01168 copie 7 octets de OP3+3 vers OP1+3
+R 01170 copie 8 octets de OP3+3 vers OP1+3
+R 01178 copie dans OP3+3 les 7 octets désignés par HL
+R 01180 copie dans OP3 les 11 octets désignés par HL
+R 014FD met dans OP2 la constante numéro A de la table 1510h (0 : 180/π, 1 : π/2, 2 : π/4, 3 : log(e), 4 : π, 5 : π/180, 6 : ln(10))
+R 01607 OP1 = OP1 × 10 (exposant + 1), OVERFLOW au dépassement
+R 016B4 met dans OP1 le nom de la variable θ
+R 016BA met dans OP1 le nom de la variable r
+R 016BF met dans OP1 le nom de la variable x
+R 016C6 met dans OP1 le nom de la variable y
+R 016CB met dans OP1 le nom de la variable t
+R 01728 teste le bit 5 de (IY+29h)
+R 01908 rend dans A et HL les trois octets rangés en D29Dh
+R 01996 rend les résultats statistiques périmés si OP1 désigne xStat, yStat ou fStat
+R 0199F rend les résultats statistiques périmés : 0Bh dans les 32 cases, suppression de PRegC
+R 019E8 octet de l'axe horizontal selon le format du champ
+R 01A00 octet de l'axe vertical selon le format du champ
+R 01A19 met dans OP1 le nom de l'image FldPic
+R 01AB7 adresse du cinquième octet de l'entrée d'une variable (numéro d'équation attachée) ; 0 pour une variable temporaire
+R 01ADB routine sans appelant : écrit « Willy DO BE DO BE DO » ligne 0 colonne 3, attend, puis revient à l'écran de calcul
+R 01B62 le programme peut-il s'ouvrir dans l'éditeur ? Z (refus) pour un assembleur compilé, 8Eh 28h ou 8Eh 29h
+R 01BA8 C = 0 si les données commencent par 8Eh 27h, 28h ou 29h (programme assembleur) ; A = second octet
+R 01BC9 saute un jeton d'application (8Eh 32h) dans le texte d'un programme
+R 01BE5 saute à l'entrée de la table HL choisie par le numéro de fonction (D623h)
+R 01BF8 rend dans AHL la mémoire libre : bas de la table des variables (D29Ah) moins fin des données (D29Dh), moins 2
+R 01DE5 fabrique en OP1 un nom de variable temporaire : $ suivi du compteur D293h, augmenté de 1
+R 01FE3 retire un bloc de données de la mémoire en faisant descendre ce qui suit
+R 02005 supprime une variable (entrée de table et données), puis l'équation qui lui est attachée
+R 02048 retire l'entrée d'une variable de la table, puis ses données
+R 020A9 diminue de la taille retirée (D27Ah) l'adresse des variables placées au-dessus
+R 02144 empile B puis C sur la pile des opérateurs
+R 0217A empile A sur la pile des opérateurs
+R 0218F retire le sommet de la pile des opérateurs et le rend dans A
+R 021B6 reprise après une erreur, filet posé en 0D:57B0
+R 02216 charge le sommet de la seconde pile interne (D291h)
+R 02220 charge le sommet de la première pile interne (D28Dh)
+R 02292 range OP1 sur la pile des valeurs
+R 022D4 copie dans OP1 la valeur placée en 12e position depuis le sommet de la pile des valeurs
+R 022DE copie dans OP1 la valeur placée en 7e position depuis le sommet de la pile des valeurs
+R 022E8 copie dans OP1 la valeur placée en 9e position depuis le sommet de la pile des valeurs
+R 022F5 copie dans OP1 la valeur placée en 6e position depuis le sommet de la pile des valeurs
+R 022FF copie dans OP2 la valeur placée en 5e position depuis le sommet de la pile des valeurs
+R 02309 copie dans OP2 la valeur placée en 6e position depuis le sommet de la pile des valeurs
+R 02313 copie dans OP6 la valeur placée en 4e position depuis le sommet de la pile des valeurs
+R 02318 copie dans OP6 la valeur placée en 3e position depuis le sommet de la pile des valeurs
+R 0231D copie dans OP2 la valeur placée en 4e position depuis le sommet de la pile des valeurs
+R 02320 utilisée seulement par `_PDspGrph`
+R 02325 copie dans OP1 la valeur placée en 4e position depuis le sommet de la pile des valeurs
+R 0232F copie dans OP1 la valeur placée en 5e position depuis le sommet de la pile des valeurs
+R 02334 copie dans OP3 la valeur placée en 3e position depuis le sommet de la pile des valeurs
+R 0236B copie dans OP3 la valeur placée en 2e position depuis le sommet de la pile des valeurs
+R 02370 copie dans OP2 la valeur placée en 2e position depuis le sommet de la pile des valeurs
+R 02378 copie dans OP1 la valeur placée en 2e position depuis le sommet de la pile des valeurs
+R 02382 copie dans OP2 la valeur placée en 3e position depuis le sommet de la pile des valeurs
+R 02387 copie dans OP1 la valeur placée en 3e position depuis le sommet de la pile des valeurs
+R 02440 affiche « Enter self test?     1.6 »
+R 024ED adresse et masque du bit A du tableau CF8Bh (numéros d'équations attachées)
+R 0293C routine de contexte, rangée comme cinquième routine en 0B:74C7 ; routine de contexte, rangée comme cinquième routine en 0B:76AF
+R 02984 routine de contexte, rangée comme sixième routine en 0C:514D
+R 029B4 routine de contexte, rangée comme troisième routine en 0B:74C1 ; routine de contexte, rangée comme troisième routine en 0C:53E3 ; routine de contexte, rangée comme troisième routine en 0B:76A9
+R 02BAC routine de contexte, rangée comme troisième routine en 0B:7450 ; routine de contexte, rangée comme troisième routine en 06:5765
+R 02D0E routine de contexte, rangée comme quatrième routine en 06:576B
+R 02D14 routine de contexte, rangée comme cinquième routine en 06:4A41 ; routine de contexte, rangée comme cinquième routine en 06:43AE ; routine de contexte, rangée comme cinquième routine en 06:736B ; routine de contexte, rangée comme cinquième routine en 06:4A60 ; routine de contexte, rangée comme cinquième routine en 06:5777 ; routine de contexte, rangée comme cinquième routine en 06:7579
+R 04000 installe le contexte 01:402Bh : catalogue des commandes (CATALOG)
+R 04038 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 041DC partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04210 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04224 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04248 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04269 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04289 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 0428C partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 0428F partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 042AB partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 042E5 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 042F8 touche QUIT : pile du processeur remise à C1D6h, retour à l'écran de calcul ; reprise après une erreur, filets posés en 09:5315, 09:4A18
+R 042FB partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04305 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04311 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04339 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04344 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 04499 fait clignoter le curseur : compteur C00Eh, puis effacement ou dessin selon curOn
+R 045D5 trois cases d'applications du menu MATH sans effet (genre 6), puis menus 04h et 0Ah reconstruits
+R 045E0 reconstruit en RAM les deux copies du menu MATH (04h en D64Ch, 0Ah en D62Ch) depuis le modèle 45C1h
+R 04655 ouvre le menu de numéro A comme menu d'écran (pile 1)
+R 04679 ouvre le menu désigné par un article de genre 2 ou 5
+R 04694 ouvre le menu de numéro A
+R 046AE ouvre la définition de menu désignée par HL selon son octet d'options
+R 0470F ajoute un menu à la pile 2
+R 04731 ajoute un menu à la pile 1
+R 04779 retire un menu de la pile 2
+R 0478A retire un menu de la pile 1
+R 047A7 vide les deux piles de menus et rend à l'écran ses 8 lignes
+R 047C5 vide la pile 2 des menus
+R 047D1 vide la pile 1 des menus
+R 0481F recopie dans un tampon de rangée les adresses des cinq articles affichés, ou appelle la routine d'un menu de noms
+R 04872 choisit et dessine les deux rangées de menu
+R 0499B dessine une rangée de cinq cases
+R 04AA0 D13Eh = 8 moins le nombre de rangées de menu
+R 04AAA touche MORE : avance de cinq articles dans le menu du bas
+R 04ADB IX = niveau de pile du menu de la rangée du bas
+R 04AF6 IX = niveau de pile du menu de la rangée du haut
+R 04B20 routine du menu 1Ah ; menu des noms de constantes
+R 04B24 routine du menu 1Dh ; menu des noms de vecteurs
+R 04B28 routine du menu 23h ; menu des noms de matrices
+R 04B2C routine du menu 29h ; routine du menu 2Ah ; menu des noms de programmes
+R 04B34 routine du menu 36h ; menu des noms de listes, avec xStat, yStat et fStat en tête
+R 04B3E routine du menu 5Ah ; menu des noms de listes
+R 04B42 routine du menu 64h ; menu des noms de équations
+R 04B46 routine du menu 69h ; menu des noms de images
+R 04B4A routine du menu 6Ah ; menu des noms de bases de données graphiques du mode courant
+R 04B63 remplit une rangée de menu avec les noms des variables de type A (articles construits en C242h)
+R 04D55 accent 1 (article de genre 4) : numéro d'accent en C1A6h
+R 04D70 lit un nom d'unité dans le programme et rend son code dans A
+R 04DD5 met une lettre minuscule en majuscule
+R 06816 appel d'une fonction numérotée de la page 01h (entrée système 5724h)
+R 06827 installe le contexte 01:68D0h : réglages de mode (MODE)
+R 0684E pose une liste de réglages : adresse en D137h, nombre d'articles en D139h, article 0
+R 0685E fonction 01h de la page 01h ; redessine l'écran de réglages : chaque article de la liste par 6AA4h
+R 06877 partie de l'écran réglages d'un tracé statistique, sur le modèle de MODE (contexte 01:692Eh)
+R 06884 partie de l'écran format du graphe (FORMT) (contexte 01:6921h)
+R 068DD installe le contexte 01:6921h : format du graphe (FORMT)
+R 0693B installe le contexte 01:692Eh : réglages d'un tracé statistique, sur le modèle de MODE
+R 0695A installe le contexte 01:6921h : format du graphe (FORMT)
+R 06965 fonction 02h de la page 01h ; pose la liste de réglages HL de A articles, article 0, puis redessine
+R 06975 partie de l'écran réglages d'un tracé statistique, sur le modèle de MODE (contexte 01:692Eh)
+R 06982 fonction 03h de la page 01h ; touches d'un écran de réglages : ENTER, flèches vers les voisins de l'article courant
+R 06990 ENTER dans l'éditeur de programmes : tape le libellé du réglage (Fix et son nombre pour les chiffres)
+R 069C4 ENTER sur un écran de réglages : exécute les quatre octets de code de l'article (IX + 11), retour en 685Eh
+R 06A4D fonction 00h de la page 01h ; IX = adresse de l'article de réglage courant (liste + 17 × D13Ah), aussi rangée en D13Bh
+R 06AA4 écrit le libellé de l'article de réglage IX, en vidéo inverse s'il est le réglage en cours
+R 06AEF fonction 04h de la page 01h ; applique l'article de réglage IX : valeur à la place des bits du masque dans l'octet réglé, puis drapeaux selon l'octet d'options
+R 06B48 écrit la flèche 1Eh en haut à droite de l'écran (ligne 0, colonne 20)
+R 06C6F fonction 04h de la page 01h ; applique l'article de réglage IX : valeur à la place des bits du masque dans l'octet réglé, puis drapeaux selon l'octet d'options
+R 07223 prépare une ligne de points d'un caractère, inversée si textInverse est mis
+R 072D6 écrit HL en décimal sur cinq caractères, zéros de tête remplacés par des espaces
+R 07544 recule le curseur à la fin de la ligne précédente
+R 076A3 efface la zone de texte de l'écran et sa copie en mémoire, curseur en haut
+R 076F4 remplit d'espaces la fin de la ligne de texte
+R 07741 rend dans HL l'adresse, dans _textShadow, de la case du curseur
+R 078C7 partie de l'écran catalogue des commandes (CATALOG) (contexte 01:402Bh)
+R 079C7 utilisée seulement par `_getkey`
+R 080C2 OP1 = OP1² + OP2²
+R 08689 calcule ⁻ (jeton A1h, routine à 1 argument)
+R 086A1 calcule + (jeton 60h, routine à 2 arguments)
+R 086BA calcule ⁻¹ (jeton 49h, routine à 1 argument)
+R 08845 calcule / (jeton 71h, routine à 2 arguments)
+R 08924 calcule ^ (jeton F0h, routine à 2 arguments)
+R 0897E calcule ² (jeton 4Ah, routine à 1 argument)
+R 08A3E calcule - (jeton 61h, routine à 2 arguments)
+R 08C17 utilisée seulement par du calcul de nDer
+R 08C3A reprise après une erreur, filets posés en 02:4C50, 02:4C28
+R 08D21 calcule une fonction ou un opérateur à 2 arguments
+R 08D4E calcul de code 84h, 2 arguments
+R 08D5B calcul de code 85h, 2 arguments
+R 08D67 calcul de code 83h, 2 arguments
+R 08E13 calcul de nDer, 2 arguments
+R 08E1B calcul de code 82h, 2 arguments
+R 08E39 calcul de and, 2 arguments
+R 08E3E calcul de or, 2 arguments
+R 08E43 calcul de xor, 2 arguments
+R 08E4A calcul de nCr, 2 arguments
+R 08E4F calcul de nPr, 2 arguments
+R 08E54 calcul de lcm, 2 arguments
+R 08E59 calcul de gcd, 2 arguments
+R 08E5E calcul de mod, 2 arguments
+R 08E67 calcul de <, 2 arguments
+R 08E6C calcul de ≤, 2 arguments
+R 08E71 calcul de >, 2 arguments
+R 08E76 calcul de ≥, 2 arguments
+R 08F83 calcul de min, 2 arguments
+R 08F8A calcul de max, 2 arguments
+R 09022 calcul de ==, 2 arguments ; calcul de ≠, 2 arguments
+R 0902F utilisée seulement par du calcul de ==
+R 09037 utilisée seulement par du calcul de ==
+R 0910C calcul de ^, 2 arguments
+R 0913D calcul de ˣ√, 2 arguments
+R 09148 calcul de round, 2 arguments
+R 091CC calcul de cross, 2 arguments
+R 09205 calcul de dot, 2 arguments
+R 0921D calcul de aug, 2 arguments
+R 0927C calcul de Fill, 2 arguments
+R 0939C calcul de +, 2 arguments
+R 093FE calcul de -, 2 arguments
+R 09406 calcul de *, 2 arguments
+R 094E2 calcul de /, 2 arguments
+R 0955F calcul de der1, 2 arguments
+R 09565 calcul de der2, 2 arguments
+R 095C4 calcul de randM, 2 arguments
+R 0962C calcul de Sortx, 2 arguments
+R 09682 calcul de Sorty, 2 arguments
+R 09689 calcul de pEval, 2 arguments
+R 096B0 calcul de simult, 2 arguments
+R 0987F conversion d'unités de chaque élément d'une liste
+R 0988F calcule une fonction ou un opérateur à 1 argument
+R 098B3 calcul de log, 1 argument
+R 098C3 calcul de ₁₀^, 1 argument
+R 098D3 calcul de ln, 1 argument
+R 098E3 calcul de e^, 1 argument
+R 098F3 calcul de not, 1 argument
+R 098FF calcul de sin, 1 argument
+R 09914 calcul de sin⁻¹, 1 argument
+R 09924 calcul de cos, 1 argument
+R 09934 calcul de cos⁻¹, 1 argument
+R 09944 calcul de tan, 1 argument
+R 09954 calcul de tan⁻¹, 1 argument
+R 09964 calcul de sinh, 1 argument
+R 09975 calcul de sinh⁻¹, 1 argument
+R 09985 calcul de cosh, 1 argument
+R 09995 calcul de cosh⁻¹, 1 argument
+R 099A5 calcul de tanh, 1 argument
+R 099B5 calcul de tanh⁻¹, 1 argument
+R 099C5 calcul de ⁻¹, 1 argument
+R 099CF utilisée seulement par du calcul de !
+R 09A1B calcul de det, 1 argument
+R 09A45 calcul de √, 1 argument
+R 09A53 calcul de ², 1 argument
+R 09A89 calcul de ⁻, 1 argument
+R 09AC2 calcul de iPart, 1 argument
+R 09AD8 calcul de fPart, 1 argument
+R 09AEA calcul de int, 1 argument
+R 09AFC calcul de conj, 1 argument
+R 09B41 calcul de !, 1 argument
+R 09B53 calcul de abs, 1 argument
+R 09B7F calcul de sign, 1 argument
+R 09B96 calcul de %, 1 argument
+R 09BA1 calcul de ident, 1 argument
+R 09BBE calcul de ᵀ, 1 argument
+R 09BD8 calcul de sum, 1 argument
+R 09BE1 calcul de prod, 1 argument
+R 09BEA calcul de min, 1 argument
+R 09C00 calcul de max, 1 argument
+R 09C09 calcul de sortA, 1 argument
+R 09C25 calcul de sortD, 1 argument
+R 09C3D calcul de cnorm, 1 argument
+R 09C66 calcul de rnorm, 1 argument
+R 09C6F calcul de real, 1 argument
+R 09C92 calcul de norm, 1 argument
+R 09CCF calcul de imag, 1 argument
+R 09CE8 calcul de angle, 1 argument
+R 09D48 calcul de unitV, 1 argument
+R 09D63 calcul de vc►li, 1 argument
+R 09D86 calcul de li►vc, 1 argument
+R 09DB2 calcul de ►Frac, 1 argument
+R 09DBC calcul de rotR, 1 argument
+R 09DC7 calcul de rotL, 1 argument
+R 09DD2 calcul de shftR, 1 argument
+R 09DDD calcul de shftL, 1 argument
+R 09DE8 calcul de lngth, 1 argument
+R 09E02 calcul de ►Rec, 1 argument
+R 09E15 calcul de ►Pol, 1 argument
+R 09E35 calcul de ►Cyl, 1 argument
+R 09E4A utilisée seulement par du calcul de ►Rec
+R 09E62 calcul de ►Sph, 1 argument
+R 09E94 eigVc et e^, sin, cos d'une matrice réelle : valeurs propres par 05:4F3Ch
+R 0A0DC calcul de sub, 3 arguments
+R 0A13A calcul de Solver, 3 arguments
+R 0A141 calcule une fonction à 3 arguments
+R 0A151 calcul de Sortx, 3 arguments ; calcul de Sorty, 3 arguments
+R 0A18A calcul de nDer, 3 arguments
+R 0A18E utilisée seulement par du calcul de ZTrig
+R 0A1B3 calcul de ZTrig, 3 arguments ; calcul de ZStd, 3 arguments
+R 0A211 calcul de ClDrw, 3 arguments
+R 0A23E calcul de evalF, 3 arguments
+R 0A247 calcul de der1, 3 arguments
+R 0A24D calcul de der2, 3 arguments
+R 0A2A9 reprise après une erreur, filet posé en 02:6280
+R 0A2B2 calcul de rAdd, 3 arguments
+R 0A2BC calcul de rSwap, 3 arguments
+R 0A2C5 calcul de multR, 3 arguments
+R 0A2D2 calcule une fonction à 4 arguments
+R 0A2DE calcul de seq, 4 arguments
+R 0A2F8 calcul de fnInt, 4 arguments
+R 0A300 calcul de Solver, 4 arguments
+R 0A333 calcul de arc, 4 arguments
+R 0A33C calcul de LU, 4 arguments
+R 0A3C6 utilisée seulement par du calcul de LU
+R 0A3ED calcul de mRAdd, 3 arguments ; calcul de mRAdd, 4 arguments
+R 0A3F7 calcul de fMax, 4 arguments
+R 0A3FA calcul de fMin, 4 arguments
+R 0A4AA calcule une fonction à 5 arguments
+R 0A4AE calcul de seq, 5 arguments
+R 0A4B6 calcul de inter, 5 arguments
+R 0A6A0 reprise après une erreur, filet posé en 02:6673
+R 0A800 reprise après une erreur, filet posé en 02:6828
+R 0A803 reprise après une erreur, filets posés en 02:67CF, 02:6815, 02:6714
+R 0A9C3 utilisée seulement par du calcul de sortD
+R 0A9C7 utilisée seulement par du calcul de sortA
+R 0AE94 arc : intégrale de √(1+der1(...)²) par la routine de fnInt
+R 0B054 remplace der1 par nDer dans l'expression construite, en mode dxNDer
+R 0B068 INFLC au graphe : solveur sur der2(expression,x,x), ou nDer(nDer(...)) en mode dxNDer
+R 0B11B dy/dx au point courant : der1, ou nDer en mode dxNDer
+R 0B123 dr/dθ au point courant : der1, ou nDer en mode dxNDer
+R 0B12B dy/dt ou dx/dt au point courant : der1, ou nDer en mode dxNDer
+R 0B145 dy/dx en mode polaire : à partir de dr/dθ, de r et de θ
+R 0B192 dy/dx en mode paramétrique : quotient de dy/dt par dx/dt
+R 0B242 utilisée seulement par du calcul de aug
+R 0B2B4 utilisée seulement par du calcul de +
+R 0B355 utilisée seulement par du calcul de +
+R 0B360 utilisée seulement par du calcul de unitV
+R 0B410 utilisée seulement par du calcul de dot
+R 0B44E utilisée seulement par du calcul de cross
+R 0B46C utilisée seulement par du calcul de cross
+R 0B484 utilisée seulement par du calcul de cross
+R 0B497 utilisée seulement par du calcul de ᵀ
+R 0B4BD utilisée seulement par du calcul de rSwap
+R 0B52F utilisée seulement par du calcul de rAdd
+R 0B532 utilisée seulement par du calcul de mRAdd
+R 0B588 utilisée seulement par du calcul de multR
+R 0B6A7 utilisée seulement par du calcul de simult
+R 0B86E utilisée seulement par du calcul de simult
+R 0B987 utilisée seulement par du calcul de unitV
+R 0BA59 utilisée seulement par du calcul de ►Cyl
+R 0BB17 utilisée seulement par du calcul de aug
+R 0BD47 fonction d'une matrice : appliquée aux valeurs propres, matrice reconstruite
+R 0BDD0 applique e^, sin ou cos (jeton dans A) à OP1
+R 0BFF5 reprise après une erreur, filet posé en 02:7F11
+R 0C09E exécute la commande AsmComp
+R 0C0A2 exécute la commande Asm
+R 0C0C1 exécute la commande RK ; RK : méthode de Runge-Kutta pour les équations différentielles
+R 0C0CF exécute la commande Euler ; Euler : méthode d'Euler pour les équations différentielles
+R 0C0DD exécute la commande FldOff ; FldOff : aucun champ
+R 0C0FA exécute la commande DirFld ; DirFld : champ de directions
+R 0C0FE exécute la commande SlpFld ; SlpFld : champ de pentes
+R 0C102 exécute la commande LCust
+R 0C10B exécute la commande StReg
+R 0C114 exécute la commande ClrLsts
+R 0C118 exécute la commande IAsk
+R 0C124 exécute la commande IAuto
+R 0C12D exécute la commande Form
+R 0C186 exécute la commande ClrEnt
+R 0C198 exécute la commande DelVar
+R 0C1AC exécute la commande Horiz
+R 0C1B0 exécute la commande Text
+R 0C1B5 exécute la commande GrStl
+R 0C1B9 exécute la commande ClTbl
+R 0C21D fonction 00h de la page 03h
+R 0C297 exécute la commande If
+R 0C2C6 exécute la commande While
+R 0C2D3 exécute la commande Repeat
+R 0C2E0 exécute la commande For
+R 0C2FE exécute la commande End
+R 0C31A exécute la commande Else
+R 0C31E exécute la commande Return
+R 0C327 range A et HL, trois octets, en CE1Bh
+R 0C32E exécute la commande Stop
+R 0C35B exécute la commande IS>
+R 0C35E exécute la commande DS<
+R 0C3D7 exécute la commande Eq►St
+R 0C44E lève l'erreur 10 « DATA TYPE »
+R 0C451 exécute la commande St►Eq
+R 0C4C1 exécute la commande Solver
+R 0C4D2 exécute la commande ShwSt
+R 0C4DE exécute la commande SinR
+R 0C4E5 exécute la commande LgstR
+R 0C4EC exécute la commande TwoVar
+R 0C4F1 exécute la commande LinR
+R 0C4F6 exécute la commande ExpR
+R 0C4FB exécute la commande LnR
+R 0C500 exécute la commande PwrR
+R 0C505 exécute la commande P2Reg
+R 0C50A exécute la commande P3Reg
+R 0C50F exécute la commande P4Reg
+R 0C5D5 exécute la commande OneVar
+R 0C652 exécute la commande Hist
+R 0C68D exécute la commande Box
+R 0C694 exécute la commande MBox
+R 0C69B exécute la commande xyline
+R 0C6A2 exécute la commande Scatter
+R 0C6A9 exécute la commande Sortx
+R 0C6B0 exécute la commande Sorty
+R 0C6C4 exécute la commande LU
+R 0C71B exécute la commande InpSt
+R 0C724 exécute la commande Input
+R 0C820 exécute la commande Prompt
+R 0C860 exécute la commande Disp
+R 0C890 exécute la commande DispT
+R 0C913 reprise après une erreur, filets posés en 03:489D, 03:48D5
+R 0C944 exécute la commande Then
+R 0C947 exécute la commande Pause
+R 0C967 exécute la commande ClLCD
+R 0C96E exécute la commande Lbl
+R 0C97B exécute la commande Goto
+R 0CA06 exécute la commande DispG
+R 0CA0F exécute la commande Outpt
+R 0CA5F exécute la commande Send
+R 0CAA0 exécute la commande StPic
+R 0CAA6 exécute la commande RcPic
+R 0CAAB exécute la commande StGDB
+R 0CAB0 exécute la commande RcGDB
+R 0CAB5 exécute la commande ClDrw
+R 0CAC8 reprise après une erreur, filets posés en 03:4AD2, 03:4ADB
+R 0CAD2 exécute la commande ZIn
+R 0CADB exécute la commande ZOut
+R 0CAF0 exécute la commande ZInt
+R 0CAF8 exécute la commande ZData
+R 0CB00 exécute la commande ZStd
+R 0CB12 exécute la commande ZTrig
+R 0CB17 exécute la commande ZFit
+R 0CB1C exécute la commande ZSqr
+R 0CB21 exécute la commande ZPrev
+R 0CB26 exécute la commande ZDecm
+R 0CB2B exécute la commande ZRcl
+R 0CB30 exécute la commande PlOn
+R 0CB50 exécute la commande PlOff
+R 0CB5B exécute la commande FnOn
+R 0CB68 exécute la commande FnOff
+R 0CB73 exécute la commande Fill
+R 0CB98 exécute la commande PtOn
+R 0CB9C exécute la commande PtOff
+R 0CBA0 exécute la commande PtChg
+R 0CBAC empile B puis C sur la pile des opérateurs ; avec C = 01h
+R 0CBB2 exécute la commande Line
+R 0CBB6 exécute la commande Circl
+R 0CBBA exécute la commande Vert
+R 0CBC4 exécute la commande PxOn
+R 0CBC8 exécute la commande PxOff
+R 0CBCC exécute la commande PxChg
+R 0CBD0 exécute la commande TanLn
+R 0CBE5 exécute la commande Shade
+R 0CBFD exécute la commande DrEqu
+R 0CC29 exécute la commande DrawF
+R 0CC43 exécute la commande DrInv
+R 0CC53 exécute la commande Axes
+R 0CC72 utilisée seulement par la commande Axes
+R 0CCD4 exécute la commande SetLEdit
+R 0CD32 exécute la commande Select
+R 0CDD3 exécute la commande Plot2
+R 0CDD8 exécute la commande Plot3
+R 0CDDD exécute la commande Plot1
+R 0CDE6 exécute la commande Trace
+R 0CE76 EXPLR : trace une seule solution depuis le point du curseur
+R 0CF0D fin de EXPLR : rend tMin et les valeurs des axes
+R 0CF3C reprise après une erreur, filet posé en 03:4E9A
+R 0D040 reprise après une erreur, filet posé en 03:4F73
+R 0D238 Fix, arguments évalués : un entier de 0 à 11, rangé en D148h
+R 0D2D3 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0D3C1 reprise après une erreur, filet posé en 03:52F3
+R 0D3D9 rend dans A et HL les trois octets rangés en _ABS_DEST_ADDR (C395h)
+R 0D40C exécute la commande Get
+R 0D454 reprise après une erreur, filet posé en 03:5445
+R 0D462 reprise après une erreur, filet posé en 03:5454
+R 0D555 rend dans A et HL les trois octets rangés en C820h
+R 0D78C reprise après une erreur, filet posé en 03:5769
+R 0D7C8 reprise après une erreur, filet posé en 03:57AA
+R 0D860 entrée de l'interpréteur
+R 0D886 boucle de l'interpréteur : lit un jeton et le trie par plage de codes
+R 0D933 lève l'erreur 7 « SYNTAX »
+R 0D936 fin d'évaluation empilée sur la pile des opérateurs par l'entrée de l'interpréteur : reprend trois valeurs et les remet sur la pile du processeur
+R 0D9AF fonction 13h de la page 03h
+R 0D9FF lance le programme nommé dans OP1 : UNDEFINED s'il manque, conversion en jetons si besoin
+R 0DB14 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0DC34 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0DC36 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0DC5C partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0DC62 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0DE26 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0DE2B partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E0B2 cherche le nom de OP1 dans la table des 32 résultats statistiques (60E4h) et lit la case correspondante
+R 0E185 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E1CD adresse de la variable intégrée de numéro A, par la table 61FCh
+R 0E250 range OP1 dans la variable intégrée de numéro A
+R 0E2B3 retrouve la variable θ et garde ses adresses
+R 0E2B9 retrouve la variable r et garde ses adresses
+R 0E2BF retrouve la variable y et garde ses adresses
+R 0E2C5 retrouve la variable t et garde ses adresses
+R 0E2CB retrouve la variable x et garde ses adresses
+R 0E2DA partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E338 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E39E partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E54D appelle la création d'une variable de type 08h (constante réelle)
+R 0E552 appelle la création d'une variable de type 00h (réel)
+R 0E592 appelle la création d'une variable de type 09h (constante complexe)
+R 0E597 appelle la création d'une variable de type 01h (complexe)
+R 0E5AE appelle la création d'une variable de type 02h (vecteur réel)
+R 0E600 appelle la création d'une variable de type 03h (vecteur complexe)
+R 0E606 appelle la création d'une variable de type 04h (liste réelle)
+R 0E60B appelle la création d'une variable de type 05h (liste complexe)
+R 0E610 appelle la création d'une variable de type 06h (matrice réelle)
+R 0E615 appelle la création d'une variable de type 07h (matrice complexe)
+R 0E61A appelle la création d'une variable de type 0Ah (équation)
+R 0E62E appelle la création d'une variable de type 0Ch (chaîne)
+R 0E64D erreur DATA TYPE pour les types 08h, 09h et 0Dh à 12h (AND 1Fh)
+R 0E728 valeur de départ d'une solution ; pendant EXPLR, coordonnée du point choisi
+R 0E78E partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E7C7 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E7C9 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0E814 élément de liste pendant un tracé : D1ACh fixé par la première liste, erreur DIM MISMATCH si une autre liste diffère
+R 0E875 jeton deux-points : fin d'instruction
+R 0E87B fin d'instruction ou de programme
+R 0E8B5 jeton ► (3Eh) : conversion d'unités d'un réel ou d'une liste
+R 0E8F0 exécute tout de suite un opérateur placé après son argument
+R 0E907 met en attente un jeton de fonction
+R 0E95D retour à la boucle après un jeton
+R 0E9B5 fonctions à un argument (A0h à D7h) : mise en attente
+R 0E9C4 utilisée seulement par la commande ClrLsts
+R 0E9E3 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0EA00 empile un jeton en attente sur la seconde pile ; empile une fonction placée avant son argument
+R 0EA12 multiplication sous-entendue : fait passer l'opérateur 70h si une valeur est présente
+R 0EA18 opérateur : compare son niveau (quartet haut du code) au sommet de la pile des opérateurs, puis l'empile ou exécute le sommet
+R 0EA62 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0EBC1 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0EBDA exécute le jeton A retiré de la pile des opérateurs, avec le nombre d'arguments de CE21h
+R 0ECD2 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0ECEB partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0ED01 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0ED2D partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0EEED partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F1AD partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F1CA partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F1D2 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F206 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F2BC partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F2E4 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F3BE partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F3C5 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F3D6 jeton de fonction d'application : nom recopié dans OP1, cherché dans les applications installées, UNDEFINED s'il manque
+R 0F45D jetons de deux octets 8Eh xx
+R 0F494 commandes (F2h à FEh) : table 4000h
+R 0F496 commandes (D8h à EFh) : table 4000h
+R 0F4A4 commandes graphiques (82h à 9Fh) : table 4960h
+R 0F4CA réglages de mode : exécution en page 0Ah par le relais 319Ah
+R 0F4DB répartiteur : appel du programme d'extension CMDTOK s'il existe, puis saut par la table HL
+R 0F524 conversion ►Pol (jeton 02h), par la table 7510h
+R 0F537 conversion ►Cyl (jeton 03h), par la table 7510h
+R 0F53E conversion ►Sph (jeton 04h), par la table 7510h
+R 0F569 conversion ►Rec (jeton 01h), par la table 7510h
+R 0F589 conversion ►DMS (jeton 05h), par la table 7510h
+R 0F590 conversion ►Frac (jeton 0Ah), par la table 7510h
+R 0F59E conversion ►Bin (jeton 06h), par la table 7510h
+R 0F5A2 conversion ►Hex (jeton 07h), par la table 7510h
+R 0F5A6 conversion ►Oct (jeton 08h), par la table 7510h
+R 0F5AA conversion ►Dec (jeton 09h), par la table 7510h
+R 0F607 fonction 01h de la page 03h
+R 0F616 fonction 02h de la page 03h
+R 0F620 fonction 03h de la page 03h
+R 0F675 fonction 04h de la page 03h
+R 0F692 exécute une commande à arguments : indice repris sur la pile, saut par la table 5045h
+R 0F6BB saute à la routine HL avec A = (CE21h)
+R 0F6BF avance d'un octet dans le programme et lit le jeton
+R 0F6CA fonction 05h de la page 03h : lit le jeton à la position courante du programme ; lit le jeton à la position courante ; rend 0 après la fin du programme
+R 0F6E2 fonction 06h de la page 03h : avance d'un octet et lit le jeton
+R 0F6EA rend dans A le sommet de la pile des opérateurs, sans le retirer
+R 0F6F0 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F6F6 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F708 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F710 fonction 07h de la page 03h
+R 0F759 fonction 08h de la page 03h
+R 0F789 teste la fin d'instruction (00h ou 6Fh)
+R 0F7A6 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F7C1 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F7CC partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F7E1 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F7FA partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F828 fonction 09h de la page 03h
+R 0F82C fonction 12h de la page 03h
+R 0F922 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0F92A fonction 14h de la page 03h
+R 0FA60 utilisée seulement par la commande ClLCD
+R 0FAB0 contrôle des noms dans une équation : QIn refusé (INVALID), solution hors des axes du champ (FLD-ORDER)
+R 0FB13 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FB35 utilisée seulement par la commande ClLCD
+R 0FB7D partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FB97 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FBB0 charge la position courante dans le programme (CE1Bh, CE1Ch)
+R 0FBB7 rend dans A et HL les trois octets rangés en CE18h
+R 0FBBE partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FBC4 détache et supprime l'équation attachée à une variable
+R 0FBE6 utilisée seulement par la commande ClrLsts
+R 0FC23 cherche le premier numéro libre d'équation attachée (tableau CF8Bh)
+R 0FC55 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FC63 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FCCC appel d'une fonction numérotée de la page 03h (entrée système 5714h)
+R 0FCD3 installe le contexte 03:7CFBh : réponse à `Input` ou `InpSt` pendant un programme
+R 0FD08 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FD58 reprise après une erreur, filet posé en 03:7D34
+R 0FDDA partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FDF1 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FDF5 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FDF8 partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FE17 reprise après une erreur, filet posé en 03:7E01
+R 0FE1D partie de l'écran réponse à `Input` ou `InpSt` pendant un programme (contexte 03:7CFBh)
+R 0FE57 fonction 0Ah de la page 03h ; Prompt : copie le nom rangé dans OP1 en C324h et l'écrit suivi de « =? » (texte 7E69h), puis 24B8h
+R 0FE6C fonction 0Bh de la page 03h ; variante de 7E57h appelée par Prompt après 30E6h
+R 0FE80 fonction 0Ch de la page 03h : saisie d'une chaîne (exemple de Texas Instruments) ; attend la réponse à Input (écran 15h)
+R 0FE86 fonction 0Dh de la page 03h ; attend la réponse à InpSt (écran 15h)
+R 0FEAF utilisée seulement par la commande ClLCD
+R 0FED9 fonction 0Eh de la page 03h ; Disp d'une valeur : OP1 écrit comme un résultat (07:47B7h)
+R 0FEE7 Pause sans argument : attend ENTER, puis efface C006h et rétablit le numéro d'écran
+R 0FF04 fonction 0Fh de la page 03h ; Pause avec une valeur : l'écrit, puis attend ENTER ; les flèches font défiler l'affichage
+R 0FF4C fonction 10h de la page 03h ; met de côté le numéro d'écran (C1B4h remis à 0, ancien numéro rendu sur la pile) et le motif AAh de l'indicateur d'activité
+R 0FF5A fonction 11h de la page 03h ; Outpt( : colonne 1 à 21 et ligne 1 à D13Eh, sinon erreur DOMAIN ; place le curseur et écrit la valeur
+R 0FFE7 reprise après une erreur, filet posé en 03:7F80
+R 1004A fonction 00h de la page 04h
+R 100A4 fonction 01h de la page 04h ; coordonnées du point (B, C) de l'écran : x = C572h + Δx × (B + C57Ch) dans OP1, y = yMin + Δy × (C - 1) dans OP4
+R 100A7 fonction 02h de la page 04h ; coordonnées du point (B, C) : x dans OP1, y à l'adresse HL
+R 100AA fonction 03h de la page 04h ; coordonnées du point (B, C) : x à l'adresse DE, y à l'adresse HL
+R 100C6 fonction 04h de la page 04h ; ordonnée de la ligne A, yMin + Δy × (A - 1), rangée à l'adresse HL
+R 100FC fonction 05h de la page 04h
+R 10103 ligne du point de l'ordonnée y : (y - yMin) × (1/Δy) + 1, entier dans A
+R 10110 colonne du point de l'abscisse x : (x - C572h) × (1/Δx) - C57Ch, entier dans A
+R 10117 utilisée seulement par `_PDspGrph`
+R 1013B fonction 06h de la page 04h
+R 10159 utilisée seulement par `_PDspGrph`
+R 10241 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 103BB fonction 07h de la page 04h ; garde en C8E3h la valeur du paramètre du tracé (adresse en C820h)
+R 103BE fonction 08h de la page 04h ; copie 10 octets d'une adresse absolue de la RAM à une autre
+R 103CA utilisée seulement par `_PDspGrph`
+R 103CF fonction 09h de la page 04h ; rend au paramètre du tracé la valeur gardée en C8E3h
+R 103D2 fonction 0Ah de la page 04h ; copie 10 octets d'une adresse absolue de la RAM à une autre
+R 106BB reprise après une erreur, filet posé en 04:4648
+R 106C5 fonction 0Bh de la page 04h
+R 1077C partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1077F partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10785 reprise après une erreur, filet posé en 04:46F2
+R 107C7 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 107E6 rend dans A et HL les trois octets rangés en C814h
+R 107ED rend dans A et HL les trois octets rangés en C81Ah
+R 107F4 range A et HL, trois octets, en C814h
+R 10802 rend dans A et HL les trois octets rangés en C820h
+R 10809 copie dans OP1 la valeur placée en 7e position depuis le sommet de la pile des valeurs
+R 10814 fonction 0Ch de la page 04h ; place le crayon graphique : colonne 0, ligne 8 × (D13Eh) - 7
+R 10824 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10829 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10838 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10844 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10856 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1085F partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10871 affiche « left-rt= »
+R 108EA utilisée seulement par `_PDspGrph`
+R 108FD utilisée seulement par `_PDspGrph`
+R 10989 affiche « dy/dx= », « ROOT »
+R 109CD utilisée seulement par `_PDspGrph`
+R 109D0 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 109D2 utilisée seulement par `_PDspGrph`
+R 109DE `_vputmap` ; avec A = 20h
+R 10AC5 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10B17 utilisée seulement par `_PDspGrph`
+R 10B2B fonction 0Dh de la page 04h
+R 10B5B partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10B9C affiche « Again? »
+R 10BB7 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10BBE partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10BC6 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10BD7 installe le contexte 04:4CB6h : graphe et dessin
+R 10C12 installe le contexte 04:4CB6h : graphe et dessin
+R 10CA1 curseur libre au centre de l'écran (colonne 63, ligne 32)
+R 10CE1 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10D27 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10D46 routine de contexte, rangée comme cinquième routine en 04:59BD
+R 10D7D partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10D8F fonction 0Eh de la page 04h ; traitement d'une touche sur l'écran du graphe (descripteur 4CB6h)
+R 10E52 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10EF0 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 10F60 fonction 10h de la page 04h
+R 10F66 TEXT : écrit le caractère A sur le graphe à la position du curseur, en petite police
+R 11195 reprise après une erreur, filet posé en 04:5140
+R 112B2 ARC : premier point gardé en C6AEh
+R 11336 DIST : premier point gardé (x en C6AEh, y en C8D6h)
+R 113AC affiche « dy/dx= »
+R 113BA TANLN : tangente au point courant
+R 1148B MATH : abscisse du curseur rangée dans upper (C6AEh), opération suivante (+2)
+R 1149E MATH : abscisse du curseur rangée dans lower (C6A4h), opération suivante (+2)
+R 1152A YICPT : équation évaluée en x = 0, erreur DOMAIN sans valeur
+R 11575 ROOT : solveur entre lower et upper, estimation au curseur
+R 1157F partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11594 ∫f(x) : upper au curseur, intégrale (05:705Eh), résultat après ∫f(x)=
+R 115B4 ENTER pendant la trace : recentre la fenêtre sur le point (zoom de facteur 1)
+R 115E4 ENTER pendant une opération au curseur : action ou étape suivante selon C555h (dessins, BOX, ZINT, zooms par facteur)
+R 11634 reprise après une erreur, filet posé en 04:55EF
+R 1177A aiguillage des codes de l'écran du graphe : zooms, bases de graphe, images, dessins de statistiques
+R 1179C reprise après une erreur, filet posé en 04:57A7
+R 1195E code EVAL (FED7h) : C55Ah à 0 et retour au curseur (5978h) ; autre code : recherche en 5A6Fh
+R 11969 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 119C4 affiche « Eval »
+R 11A07 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11A39 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11A61 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11A6F TRACE ou article du menu MATH : numéro d'opération en C555h (tables 5A11h et 5A21h), colonne de départ en C56Fh (table 5A31h)
+R 11B8A fonction 0Fh de la page 04h ; flèches pendant la trace (A = 1 droite, 2 gauche, 3 haut, 4 bas)
+R 11C9B partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11D3A trace : flèche gauche, colonne - xRes
+R 11D8A partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11DA9 trace : flèche droite, colonne + xRes
+R 11FD5 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 11FDB partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12031 reprise après une erreur, filet posé en 04:6019
+R 12065 zoom ou dessin piloté au curseur : numéro d'opération en C555h d'après les tables 6044h et 6055h
+R 120A6 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 120B3 reprise après une erreur, filet posé en 04:60B6
+R 120B6 trace : décale la fenêtre de 8 colonnes (C57Ch), recalcule xMin et xMax
+R 12328 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12342 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12343 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 123AD partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 123CE partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 123E6 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12423 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1246F reprise après une erreur, filet posé en 04:6428
+R 1247B partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 124BE reprise après une erreur, filet posé en 04:6480
+R 124CA partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 124CF partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 124DC partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 124E8 garde la fenêtre courante (et xRes en mode fonction) en C826h pour ZPREV ; met le bit 7 de (IY+4)
+R 124FF partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12515 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12548 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1254E partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12552 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1255D partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1257D partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 125CD remet tous les réglages du graphe à leurs valeurs de départ
+R 1269B partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 126AA partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 126AF partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 126B6 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 126CD partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 126D0 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1270D ZIN, ZOUT, ZOOMX, ZOOMY : nouvelles bornes autour du point choisi, facteurs (HL) pour y et (DE) pour x, inverses si retenue ; fenêtre précédente gardée
+R 12763 un axe d'un zoom par facteur : demi-largeur × facteur (ou son inverse si retenue) de part et d'autre du centre
+R 12782 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1279B Δy = (yMax - yMin) / 62 en C647h, inverse arrondi en C65Bh
+R 127FB Δx = (xMax - xMin) / 126 en C63Dh, inverse arrondi en C651h ; erreur GRAPH WINDOW si la fenêtre est vide ou renversée
+R 1283A range le format courant (IY+4) dans la case du mode quitté et efface les bits de mode
+R 12847 partie de l'écran confirmation d'une remise à zéro (contexte 04:7E84h)
+R 12871 passe en mode fonction : format et fenêtre de ce mode
+R 12878 partie de l'écran confirmation d'une remise à zéro (contexte 04:7E84h)
+R 12896 passe en mode polaire : format et fenêtre de ce mode
+R 128A9 passe en mode paramétrique : format et fenêtre de ce mode
+R 128BC passe en mode équations différentielles : format et fenêtre de ce mode
+R 128FF ZDECM : x de -6,3 à 6,3, y de -3,1 à 3,1
+R 12923 ZPREV : échange la fenêtre et la copie de C826h
+R 12951 ZRCL : fenêtre reprise de la mémoire de zoom
+R 1299B copie les six nombres de la fenêtre du mode courant depuis DE (retenue mise) ou vers DE
+R 129AB partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 129BD ZSTO : fenêtre copiée dans la mémoire de zoom
+R 129C0 ZSQR : Δx = 0,8363636 × Δy autour du centre de la fenêtre
+R 12A2A filet d'erreur de ZSQR : une erreur de numéro 1 à 5 devient l'erreur 21 ZOOM ; reprise après une erreur, filets posés en 04:55C8, 04:5669, 04:5689, 04:5696, 04:69C9
+R 12A3E ZTRIG : x de -472,5 à 472,5 degrés, y de -4 à 4
+R 12A7C yMin = -OP1 et yMax = OP1
+R 12A80 xMin = -OP1 et xMax = OP1
+R 12AD1 ZSTD : fenêtre de -10 à 10, graduations à 1, bornes standard du mode
+R 12B02 bornes standard de θ ou de t : 0, 2π et π/24 (360 et 7,5 en degrés) ; avec HL = C6C5h
+R 12B3C bornes standard de θ ou de t : 0, 2π et π/24 (360 et 7,5 en degrés)
+R 12B64 fonction 11h de la page 04h ; efface le tampon graphique _plotSScreen (1024 octets)
+R 12B72 recopie le tampon graphique dans la mémoire de l'écran : 768, 896 ou 1024 octets selon D13Eh
+R 12CFE fonction 12h de la page 04h
+R 12D69 utilisée seulement par `_PDspGrph`
+R 12D79 utilisée seulement par `_PDspGrph`
+R 12D7A utilisée seulement par `_PDspGrph`
+R 12DC7 appel d'une fonction numérotée de la page 04h (entrée système 5718h)
+R 12DFE droite horizontale à la ligne du point C558h
+R 12E09 droite verticale à la colonne du point C558h
+R 12E12 trait du point (B, C) au point (D, E)
+R 12E8A partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 12E92 fonction 13h de la page 04h
+R 12F2C point au curseur : allumé (D = 1), éteint (D = 0) ou inversé (D = 2)
+R 12FA4 écrit le point (B, C) selon le mode D : 0 éteint, 1 allume, 2 inverse, 3 teste, 4 recopie de l'autre zone
+R 13005 fonction 14h de la page 04h ; position du point (B, C) dans l'écran : HL = 16 × (63 - C) + B / 8, A = masque du bit (table 7027h)
+R 1302F fonction 15h de la page 04h ; rend la retenue si le point (B, C) est hors de l'écran : B doit être inférieur à 127, C compris entre 1 et 63
+R 13043 utilisée seulement par `_ILine`
+R 1304A fabrique le nom de la variable intégrée de numéro A (3Dh, A) ; avec A = 35h
+R 1304E fabrique le nom de la variable intégrée de numéro A (3Dh, A) ; avec A = 34h
+R 13054 fabrique le nom de la variable intégrée de numéro A (3Dh, A)
+R 130AB partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 130F9 copie 10 octets de 70FFh vers OP1
+R 13106 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 1310F partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13116 retracé complet du graphe : programme GRF, xRes, Δx et Δy, effacement du tampon, dessin
+R 133AD reprise après une erreur, filet posé en 04:7833
+R 13426 utilisée seulement par `_PDspGrph`
+R 1342F utilisée seulement par `_PDspGrph`
+R 134A9 colonne suivante : C56Fh + xRes tant que la colonne est en deçà de 126
+R 134B8 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 134BB `_SIN`
+R 13570 tracé du mode paramétrique : t de tMin à tMax, xt puis yt à chaque pas
+R 136F1 tracé du mode polaire : θ de θMin à θMax, r(θ) à chaque pas
+R 1381E reprise après une erreur, filet posé en 04:72B5
+R 13824 tracé du mode des équations différentielles
+R 13839 reprise après une erreur, filet posé en 04:7285
+R 139F6 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13A59 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13A64 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13A6F partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13A7C filet autour du calcul des équations différentielles : BREAK absorbé, autres erreurs relevées ; reprise après une erreur, filets posés en 04:7A6F, 04:7A64, 04:7A59
+R 13A84 style de l'équation C559h dans CEC6h (demi-octets de CEEFh, ou 0 / 6 selon grfdot) ; motif de hachure suivant pour les styles 2 et 3
+R 13A87 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13A8A partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13AC7 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13B0C partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13B13 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13B1E partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13B4F passage de ZFIT : compare la valeur aux deux extrêmes gardés sur la pile des nombres
+R 13BA4 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13BCA partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13BCF élément de liste 1, nombre d'éléments 0
+R 13BEB partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C0A élément suivant d'une équation à liste (D1AAh jusqu'à D1ACh)
+R 13C1E partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C29 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C43 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C48 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C4E partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C64 dessine le point de l'équation selon son style (CEC6h)
+R 13C6B partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13C78 fonction 16h de la page 04h ; relie le point courant au précédent selon le style (CEC6h)
+R 13C90 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13CD2 utilisée seulement par `_PDspGrph`
+R 13CEC utilisée seulement par `_PDspGrph`
+R 13D0A utilisée seulement par `_PDspGrph`
+R 13D0E équation suivante à tracer (2F06h), numéro en C559h ; Z s'il n'y en a plus
+R 13D19 pas suivant de t (équations différentielles, bloc C793h)
+R 13D1E pas suivant de θ (bloc C6C5h)
+R 13D23 pas suivant de t (mode paramétrique, bloc C722h)
+R 13D26 pas suivant du paramètre : k + 1 en C56Fh, valeur min + k × pas dans OP4 ; retenue quand elle dépasse le maximum
+R 13D31 fonction 17h de la page 04h
+R 13D87 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13D92 mode polaire : paramètre θ, départ θMin
+R 13DA1 mode paramétrique : paramètre t, départ tMin
+R 13DB0 mode fonction : paramètre x, départ xMin ; début du tracé d'une équation : colonne 0
+R 13DCE range A et HL, trois octets, en C820h
+R 13DEB utilisée seulement par `_PDspGrph`
+R 13DF2 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13DFA début du tracé : adresses des données des variables x et y gardées en C814h et C81Ah
+R 13E28 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13E37 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13E39 remet à zéro le bit 6 du premier octet de B nombres à partir de HL
+R 13E42 partie de l'écran graphe et dessin (contexte 04:4CB6h)
+R 13E49 installe le contexte 04:7E77h : confirmation d'une remise à zéro (« Are you sure? »)
+R 13E4E installe le contexte 04:7E84h : confirmation d'une remise à zéro
+R 13E53 installe le contexte 04:7E91h : confirmation d'une remise à zéro
+R 13E9E met à 0 le bit 4 de (IY+12h) : shiftAlpha
+R 13EA3 affiche « Mem cleared »
+R 13ED7 affiche « Defaults set »
+R 13F19 partie de l'écran confirmation d'une remise à zéro (contexte 04:7E91h)
+R 13F2B touche QUIT : pile du processeur remise à C1D6h, retour à l'écran de calcul ; reprise après une erreur, filets posés en 09:5315, 09:4A18
+R 14000 FMAX au graphe : retenue mise, puis code commun de fMin et fMax
+R 14003 FMIN au graphe : retenue nulle, puis code commun de fMin et fMax
+R 14013 fMin et fMax : recherche d'un extremum par la section dorée (constante 437Fh)
+R 140C7 fMin : tour de la méthode de Brent (seuils tol1 et t2, test d'arrêt)
+R 1412E fMin : pas de la section dorée (0,381966 × distance à la borne la plus éloignée)
+R 14220 reprise après une erreur, filet posé en 05:422A
+R 1422A fMin : pas parabolique, avec la borne b à la place de w
+R 1431D fMin : range x dans la variable, évalue l'expression, change le signe pour fMax
+R 1434C reprise après une erreur, filet posé en 05:409D
+R 14389 fMin : compare (borne - x) × q à p
+R 14419 reprise après une erreur, filet posé en 05:4409
+R 14421 équations différentielles : élément 1 des conditions initiales, puis préparation (4427h)
+R 14427 équations différentielles : préparation, t = tMin, conditions initiales, pas
+R 1464C Euler : EStep pas de longueur tStep/EStep
+R 146D2 équations différentielles : calcul jusqu'à l'instant tracé suivant
+R 14713 RK : un pas de Bogacki-Shampine, quatre pentes
+R 14B56 OP1 = valeur de la variable t
+R 14B60 range OP1 dans la variable t
+R 14B87 reprise après une erreur, filet posé en 05:44C8 ; équations différentielles : filet de la préparation, UNDEFINED devient DIF EQ SETUP
+R 14B8F équations différentielles : filet d'erreur d'un pas, reprise ou arrêt de la courbe ; reprise après une erreur, filets posés en 05:4650, 05:4713, 05:4922
+R 14BEA multiplie OP1 par 0,AAA... : mantisse de OP2 remplie du chiffre A (5/9, 8/9) ; OP2 = chiffre de A répété dans la mantisse (22h donne 2/9), puis OP1 × OP2
+R 14C01 Z si la méthode est RK, NZ si Euler (bit 5 de (IY+26))
+R 14C06 dessine le champ de pentes (SlpFld) : un segment de pente Q'n par point de la grille
+R 14CB0 reprise après une erreur, filet posé en 05:4C2E
+R 14D34 dessine le champ de directions (DirFld) à t = dTime : un segment dans la direction des deux équations
+R 14E42 reprise après une erreur, filets posés en 05:4D6E, 05:4D9C
+R 14E4F grille des champs : écart = 126 / fldRes arrondi au-dessus, 126 unités en largeur, 94 en hauteur, neuf nombres sur la pile
+R 14F3C valeurs propres : équilibrage, forme de Hessenberg, itérations QR (méthodes d'EISPACK)
+R 15175 valeurs propres : réduction à la forme de Hessenberg avec choix du pivot
+R 155E6 valeurs propres : compte les itérations, Z à la 10e (décalage exceptionnel)
+R 155F1 valeurs propres : budget de 30 itérations par ligne (HL = 30 × n)
+R 1579B valeurs propres : paire de valeurs trouvée, racine carrée finale
+R 16848 inter : interpolation
+R 16B8E reprise après une erreur, filet posé en 05:6AE7
+R 16BD8 fnInt : intégrale numérique
+R 16E24 applique la règle de Gauss-Kronrod à 7 points (nœuds et poids en 6F76h à 6FB2h) ; fnInt : règle de Gauss-Kronrod à 7 points sur le sous-intervalle i, ajoute K à la somme, rend G - K
+R 16F35 fnInt : range la valeur dans la variable d'intégration et évalue l'expression
+R 16F63 reprise après une erreur, filet posé en 05:6C54
+R 16FC6 fnInt : met le bit d'échec (OP6 + 4)
+R 16FCC fnInt : tolérance globale, la plus grande de tol et 1E-12 × |somme|
+R 16FE9 fnInt : remet un sous-intervalle en attente (trois nombres)
+R 1705E ∫f(x) au graphe : intégrale entre lower et upper (6BD8h)
+R 170D2 reprise après une erreur, filet posé en 05:70A4
+R 170DB ISECT au graphe : solveur entre xMin et xMax
+R 170EE ROOT au graphe : solveur entre lower (C6A4h) et upper (C6AEh)
+R 17101 Solver à quatre arguments ; Solver à 4 arguments : bornes lues dans une liste de deux éléments
+R 17116 Solver à trois arguments ; Solver à 3 arguments : bornes -1E99 et 1E99
+R 1712A solveur : code commun, borne basse < borne haute sinon BOUND
+R 174D7 solveur : tour du resserrement, sécante gardée par le milieu de b et c
+R 17622 solveur : lève l'erreur de numéro A
+R 1762D solveur : erreur NO SIGN CHNG
+R 17631 solveur : erreur BAD GUESS
+R 17673 solveur : fin, range b ; NO SIGN CHNG ou SINGULARITY selon les valeurs gardées
+R 1769B solveur : NZ si OP1 et OP2 sont de signes opposés
+R 176AE solveur : critère d'arrêt, demi-écart <= 1E-13 fois le point
+R 176FF solveur : évalue la fonction au point de OP1, retenue mise si le point est sans valeur ; solveur : calcule la fonction ; retenue si erreur 1 à 5 ou résultat non réel
+R 1773D reprise après une erreur, filet posé en 05:7716 ; solveur : filet d'erreur du calcul de la fonction, erreurs 1 à 5 absorbées
+R 17781 solveur : la liste doit avoir deux éléments, sinon DIMENSION
+R 177CF solveur : retenue si OP1 sort des bornes
+R 177E8 solveur : tolérance 1E-13 × |b|, ou 1E-999 si b est nul
+R 1781F solveur : point hors des bornes, erreur BAD GUESS
+R 17835 solveur : met en b le point où |f| est le plus petit
+R 17881 solveur : second point sous l'estimation, au moins la borne basse
+R 1789E OP1 = min(OP1, OP2)
+R 178AD OP1 = max(OP1, OP2)
+R 18000 installe le contexte 06:405Fh : réglage des axes (AXES)
+R 18096 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 180A6 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 180F2 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 180F3 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 1814F range A et HL, trois octets, en D05Ch
+R 18156 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 18194 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 18198 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 181CD partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 181F4 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 18208 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 18225 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 1826C partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 18290 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 182BA partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 182C5 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 182ED partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 182F9 partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 18339 installe le contexte 06:4363h : éditeur des constantes
+R 18370 partie de l'écran éditeur des constantes (contexte 06:4363h)
+R 18371 partie de l'écran éditeur des constantes (contexte 06:4363h)
+R 183D9 routine de contexte, rangée comme première routine en 06:43CA
+R 1846D affiche « Value= »
+R 18489 partie de l'écran éditeur des constantes (contexte 06:4363h)
+R 184D9 installe le contexte 06:4529h : conditions initiales des équations différentielles
+R 1851F partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 18536 partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 18587 partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 185F5 partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 18607 partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 1861C partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 1863E partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 1864F routine de contexte, rangée comme première routine en 06:44FB
+R 186F4 partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 18796 affiche « tMin »
+R 187D5 installe le contexte 06:4850h : écran INTERPOLATE
+R 188CE routine de contexte, rangée comme première routine en 06:47EA
+R 18A60 routine de contexte, rangée comme cinquième routine en 06:4A2A ; routine de contexte, rangée comme cinquième routine en 06:738A
+R 18AA8 partie de l'écran écran INTERPOLATE (contexte 06:4850h)
+R 18B0C écrit le titre d'un éditeur sur la première ligne
+R 18B1F affiche les lignes de la liste D069h (écrans de réglage comme WINDOW)
+R 18B51 affiche une ligne de réglage : repère, libellé, =, valeur de la variable intégrée
+R 18D23 met à 0 le bit 1 de (IY+14h)
+R 18F8A partie de l'écran éditeur des constantes (contexte 06:4363h)
+R 18F8D reprise après une erreur, filet posé en 06:4FD7
+R 19080 routine de contexte, rangée comme quatrième routine en 06:54B0 ; routine de contexte, rangée comme quatrième routine en 06:6317
+R 190B9 reprise après une erreur, filet posé en 06:509B
+R 190C2 rend dans A et HL les trois octets rangés en D05Fh
+R 192D6 installe le contexte 06:52EFh : saisie des systèmes SIMULT et des polynômes POLY
+R 19312 partie de l'écran saisie des systèmes SIMULT et des polynômes POLY (contexte 06:52EFh)
+R 19383 partie de l'écran saisie des systèmes SIMULT et des polynômes POLY (contexte 06:52EFh)
+R 193AF routine de contexte, rangée comme première routine en 06:5351
+R 1969B routine de contexte, rangée comme première routine en 06:54D7
+R 1974B routine de contexte, rangée comme cinquième routine en 06:5485
+R 19830 éditeur de programmes : titre PROGRAM et saisie du nom ; installe le contexte 06:586Ch : éditeur de programmes
+R 19879 partie de l'écran éditeur de programmes (contexte 06:586Ch)
+R 19A5B partie de l'écran éditeur de programmes (contexte 06:586Ch)
+R 19A74 sortie de l'éditeur de programmes : octet 00h en tête, tampon refermé, type remis à 12h
+R 19AAA partie de l'écran éditeur de programmes (contexte 06:586Ch)
+R 19AAD partie de l'écran éditeur de programmes (contexte 06:586Ch)
+R 19AB0 partie de l'écran éditeur de programmes (contexte 06:586Ch)
+R 19AC3 ligne de saisie d'un nom (écran 5BE6h)
+R 19AC9 ligne de saisie d'un nom (écran 5BE6h)
+R 19ACE ligne de saisie d'un nom (écran 5BE6h)
+R 19AE8 installe le contexte 06:5BE6h : ligne de saisie d'un nom
+R 19B60 affiche « ERR »
+R 19BF3 partie de l'écran ligne de saisie d'un nom (contexte 06:5BE6h)
+R 19BF9 partie de l'écran ligne de saisie d'un nom (contexte 06:5BE6h)
+R 19C54 routine de contexte, rangée comme sixième routine en 06:5CB6
+R 19C6F partie de l'écran ligne de saisie d'un nom (contexte 06:5BE6h)
+R 19D26 reprise après une erreur, filet posé en 06:5D17
+R 19DD2 commence la saisie d'un nom sur la deuxième ligne
+R 19DEA à la touche ENTER, recopie le nom tapé en OP1 (C08Ah)
+R 19E7F installe le contexte 06:5ECDh : réglage de la fenêtre (WINDOW)
+R 19F7A installe le contexte 06:52EFh : saisie des systèmes SIMULT et des polynômes POLY
+R 19FB3 reprise après une erreur, filet posé en 06:5FDA ; installe le contexte 06:5F99h : coefficients d'un système SIMULT
+R 19FBD crée la matrice des coefficients d'un système SIMULT (n lignes, n + 1 colonnes) et ouvre leur saisie
+R 1A01E partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A026 partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A062 partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A0AD partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A1EA partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A1F2 partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A34F partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A375 routine de contexte, rangée comme première routine en 06:633E
+R 1A40B routine de contexte, rangée comme cinquième routine en 06:62E6
+R 1A462 reprise après une erreur, filets posés en 06:6BC1, 06:644C, 06:57BC, 06:6471
+R 1A500 partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A52C partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A538 routine de contexte, rangée comme troisième routine en 06:6311 ; reprise après une erreur, filet posé en 06:652C
+R 1A54B reprise après une erreur, filet posé en 06:6538
+R 1A5A9 partie de l'écran coefficients d'un système SIMULT (contexte 06:5F99h)
+R 1A7B8 routine de contexte, rangée comme sixième routine en 06:5357 ; routine de contexte, rangée comme sixième routine en 06:5771
+R 1A7CB routine de contexte, rangée comme sixième routine en 06:54AA
+R 1A7D2 routine de contexte, rangée comme sixième routine en 06:6338
+R 1A7D8 partie de l'écran écran INTERPOLATE (contexte 06:4850h)
+R 1A7E5 partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 1A7FF installe le contexte 06:6817h : second éditeur de listes, choix du nom
+R 1A83A installe le contexte 06:6824h : second éditeur de listes
+R 1A8A7 partie de l'écran second éditeur de listes (contexte 06:6824h)
+R 1A9FA partie de l'écran second éditeur de listes (contexte 06:6824h)
+R 1AAC2 installe le contexte 06:6AE1h : calculs statistiques (menu CALC)
+R 1AAD3 partie de l'écran calculs statistiques (menu CALC) (contexte 06:6AE1h)
+R 1AAE0 routine de contexte, rangée comme sixième routine en 06:6B3F
+R 1AAEE partie de l'écran calculs statistiques (menu CALC) (contexte 06:6AE1h)
+R 1AB5D routine de contexte, rangée comme cinquième routine en 06:6B45
+R 1AB66 routine de contexte, rangée comme première routine en 06:6B33
+R 1ACC3 affiche « PRegC »
+R 1AD53 `_putc` ; avec A = 3Dh
+R 1AFB6 écran des résultats statistiques : titre (6E34h), lignes (6E4Eh), équation (6EF8h), noms des rangs (6F76h) ; modèle 0Ah pour OneVar
+R 1B267 installe le contexte 06:72A4h : prévision statistique (FORECAST)
+R 1B2B1 partie de l'écran prévision statistique (FORECAST) (contexte 06:72A4h)
+R 1B2B2 partie de l'écran prévision statistique (FORECAST) (contexte 06:72A4h)
+R 1B384 partie de l'écran prévision statistique (FORECAST) (contexte 06:72A4h)
+R 1B394 installe le contexte 06:7420h : éditeur des listes de statistiques, dans du code que rien n'atteint (menus `36h` et `38h`)
+R 1B42D partie de l'écran éditeur des listes de statistiques, dans du code que rien n'atteint (menus `36h` et `38h`) (contexte 06:7420h)
+R 1B435 partie de l'écran second éditeur de listes, choix du nom (contexte 06:6817h)
+R 1B590 partie de l'écran calculs statistiques (menu CALC) (contexte 06:6AE1h)
+R 1B599 partie de l'écran calculs statistiques (menu CALC) (contexte 06:6AE1h)
+R 1B5F9 `_putc` ; avec A = 3Dh
+R 1B6F9 routine de contexte, rangée comme première routine en 06:7570
+R 1BA85 partie de l'écran second éditeur de listes (contexte 06:6824h)
+R 1BB14 partie de l'écran calculs statistiques (menu CALC) (contexte 06:6AE1h)
+R 1BB7E partie de l'écran réglage des axes (AXES) (contexte 06:405Fh)
+R 1BB89 reprise après une erreur, filets posés en 06:7B62, 06:7BDF, 06:7B7E, 06:7B6D, 06:7B91
+R 1BBB6 reprise après une erreur, filet posé en 06:7BAA
+R 1BBD6 routine de contexte, rangée comme troisième routine en 06:6B39 ; routine de contexte, rangée comme troisième routine en 06:54A4
+R 1BBDF partie de l'écran conditions initiales des équations différentielles (contexte 06:4529h)
+R 1BC40 écrit en OP1 le nom d'une équation attachée : 3Fh, puis A
+R 1BCDA installe le contexte 06:7CEFh : réglage de la tolérance
+R 1BD06 installe le contexte 06:7D18h : facteurs de zoom (ZOOM FACTORS)
+R 1C3DC prête la mémoire libre à la variable éditée : les données suivantes montent contre la table
+R 1C443 rend la mémoire prêtée à la fin d'une édition : les données redescendent
+R 1C6AB range A et HL, trois octets, en D29Dh
+R 1C6B2 affiche « Mem cleared », « Defaults set »
+R 1C889 écrit Done à partir de la colonne 17 (texte 2583h)
+R 1CD4D reprise après une erreur, filet posé en 07:4D36
+R 1D24E reprise après une erreur, filet posé en 07:5200
+R 1D380 reprise après une erreur, filets posés en 07:52A7, 07:52F4, 07:531F
+R 1D91A reprise après une erreur, filets posés en 07:5850, 07:5892, 07:58BD
+R 1DBAD reprise après une erreur, filet posé en 07:5B51
+R 1DCA5 convertit en jetons le texte du tampon d'édition
+R 1DE4F écrit le jeton d'une fonction d'application : 8Eh 32h, un octet, numéro, longueur du nom, nom
+R 1E01F analyseur du texte tapé : suit la table d'états de 792Fh
+R 1E178 cherche un nom par dichotomie dans un index alphabétique
+R 1E20D cherche un nom par dichotomie dans un index alphabétique ; avec A = 00h
+R 1E213 cherche un nom par dichotomie dans un index alphabétique ; avec A = 01h
+R 1E219 cherche un nom par dichotomie dans un index alphabétique ; avec A = 02h
+R 1E21F cherche un nom par dichotomie dans un index alphabétique ; avec A = 03h
+R 1E225 cherche un nom dans l'index des fonctions des applications installées (C = emplacement)
+R 1E310 saute les octets qui suivent un jeton à valeur
+R 1E3A8 met à 1 le bit 1 de (IY+19h)
+R 1E601 reprise après une erreur, filet posé en 07:65EA
+R 1E63C met à 0 le bit 1 de (IY+19h)
+R 1E71C rend l'adresse du nom du jeton A
+R 1E728 rend l'adresse du nom du jeton 8Eh xx
+R 1E79B rend l'adresse du nom de la variable intégrée A
+R 1E7B5 convertit des jetons en texte dans le tampon d'édition
+R 1E7E2 range A et HL, trois octets, en D05Fh
+R 1E839 convertit en jetons une variable rangée en texte (programme commençant par 00h, équation)
+R 1E86D rend dans A et HL les trois octets rangés en D05Fh
+R 1E874 rend dans A et HL les trois octets rangés en D062h
+R 1E87B rend dans A et HL les trois octets rangés en D05Ch
+R 20000 utilisée seulement par `_CLine`
+R 20015 utilisée seulement par `_CLine`
+R 20070 trace un segment entre deux points pris sur la pile des valeurs (quatre nombres)
+R 20440 range A et HL, trois octets, en D288h
+R 20584 range A et HL, trois octets, en C0EAh
+R 2058B rend dans A et HL les trois octets rangés en _ABS_SRC_ADDR (C392h)
+R 20592 range A et HL, trois octets, en C0EDh
+R 20599 rend dans A et HL les trois octets rangés en C0EDh
+R 205A0 rend dans A et HL les trois octets rangés en C0EAh
+R 205A7 rend dans A et HL les trois octets rangés en C0E7h
+R 205DA corrige les pointeurs vers la table des variables (D298h, D075h, D27Eh) après le retrait d'une entrée
+R 20685 range A et HL, trois octets, en CE1Eh
+R 2068C utilisée seulement par `_CLine`
+R 206C9 rend dans A et HL les trois octets rangés en C0D8h
+R 206D0 rend dans A et HL les trois octets rangés en C0DBh
+R 206D7 rend dans A et HL les trois octets rangés en C0DEh
+R 206DE rend dans A et HL les trois octets rangés en C0E1h
+R 206E5 rend dans A et HL les trois octets rangés en C0E4h
+R 206EC range A et HL, trois octets, en C0D8h
+R 206F3 range A et HL, trois octets, en C0DEh
+R 206FA range A et HL, trois octets, en C0E1h
+R 20701 range A et HL, trois octets, en C0E4h
+R 20719 range A et HL, trois octets, en C0E7h
+R 207AE ZINT : une unité par point autour du point choisi, arrondi ; x0 ± 63, y0 ± 31, graduations à 10
+R 207FA range les nouvelles bornes de la fenêtre (xMax, yMax, xMin, yMin) après BOX
+R 20881 reprise après une erreur, filet posé en 08:4829
+R 2088B contrôle de la plage du paramètre : (max - min) du signe du pas, (max - min) / pas sous 65 536, sinon erreur GRAPH WINDOW
+R 208CF reprise après une erreur, filet posé en 08:488E
+R 208DC mode polaire : r et θ convertis en x et y, rangés dans les variables x et y (adresses en C814h, C81Ah)
+R 20909 reprise après une erreur, filet posé en 08:48E4 ; point polaire sans valeur : OP1 et OP2 marqués du type 20h
+R 209B6 range le tampon du graphe dans l'image nommée dans OP1, créée si besoin
+R 20A19 superpose au tampon du graphe l'image nommée dans OP1 (OU sur 1008 octets)
+R 20A4A STGDB : crée la base de données graphique du mode courant (types 0Dh à 10h)
+R 20C20 RCGDB : recopie une base de données graphique
+R 20F26 reprise après une erreur, filet posé en 08:4D68
+R 20F7A bloc de RAM du mode courant pour une base de graphe : début en HL, longueur en C399h
+R 2212C rend dans A et HL les trois octets rangés en C814h
+R 2213D teste le bit 5 de (IY+25h)
+R 22172 rend dans A et HL les trois octets rangés en C823h
+R 2218B reprise après une erreur, filet posé en 08:6330
+R 2221D calcul statistique : entrée commune des régressions et de TwoVar, numéro de modèle dans B
+R 2226B calcul statistique : entrée de OneVar
+R 226F8 met à 1 le bit 6 de (IY+29h)
+R 22F14 range A et HL, trois octets, en C0DBh
+R 22F8A LgstR : Levenberg-Marquardt sur a, b, c, d ; tolMet à 0 ; LgstR (modèle 0Bh) : tolMet à 0, puis calcul en boucle
+R 230C6 LgstR : début d'un tour (système 4 × 5, λ sur la diagonale)
+R 2325E LgstR : mise à jour d'un paramètre
+R 23276 LgstR : somme des carrés des écarts, pondérée par les fréquences
+R 2349E `_MOV10TOOP2` ; avec HL = C4DDh
+R 234A5 `_MOV10TOOP2` ; avec HL = C4E7h
+R 234AC `_MOV10TOOP2` ; avec HL = C4F1h
+R 234B3 `_MOV10TOOP2` ; avec HL = C4FBh
+R 23A2E reprise après une erreur, filet posé en 08:7746
+R 23AF5 modèle 08h, droite médiane-médiane : points résumés X1 à Y3, puis a et b
+R 23C43 OP1 = somme des trois nombres qui se suivent à partir de HL
+R 23CFB copie dans OP1 la valeur placée en 7e position depuis le sommet de la pile des valeurs
+R 23D06 copie dans OP1 la valeur placée en 8e position depuis le sommet de la pile des valeurs
+R 23D0A copie dans OP1 la valeur placée en 10e position depuis le sommet de la pile des valeurs
+R 23D0E copie dans OP1 la valeur placée en 9e position depuis le sommet de la pile des valeurs
+R 23D12 copie dans OP1 la valeur placée en 11e position depuis le sommet de la pile des valeurs
+R 23D16 copie dans OP2 la valeur placée en 6e position depuis le sommet de la pile des valeurs
+R 23D1D copie dans OP2 la valeur placée en 7e position depuis le sommet de la pile des valeurs
+R 23D21 copie dans OP2 la valeur placée en 8e position depuis le sommet de la pile des valeurs
+R 23D25 copie dans OP2 la valeur placée en 5e position depuis le sommet de la pile des valeurs
+R 23D29 range OP1 dans le résultat statistique de rang A
+R 23D35 copie dans OP1 le résultat statistique de rang A
+R 23D3A adresse du résultat statistique de rang A ; erreur UNDEFINED si les résultats ne sont pas à jour
+R 23D41 rend dans HL l'adresse du résultat statistique de rang A : C415h + 10 × A
+R 23E8A affiche « FAIL »
+R 23F06 getKy : lit et efface C006h, traduit le code de balayage par la table 7F21h, nombre dans OP1
+R 24000 envoie l'en-tête d'une variable : paquet 06h de 12 octets (taille, type, longueur du nom, nom)
+R 24002 fonction 00h de la page 09h ; envoie l'en-tête d'une variable : DE = taille, nom copié depuis OP1 en C348h, commande dans A
+R 24016 fonction 01h de la page 09h ; envoie un paquet dont les données sont rangées à partir de C346h
+R 2401E envoie un refus 36h d'un octet : la raison passée dans A
+R 24021 fonction 02h de la page 09h ; envoie un refus 36h, raison dans A, longueur fixée par l'appelant
+R 2402B fonction 03h de la page 09h : envoie l'écran par le link ; envoie un accusé de réception puis les 1024 octets de l'écran ; accusé de réception, puis les 1 024 octets de l'écran (commande 15h)
+R 24034 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24036 fonction 04h de la page 09h ; envoie un paquet de données (commande 15h) : DE = longueur, HL = adresse
+R 24038 fonction 05h de la page 09h ; envoie un paquet : A = commande, HL = données, DE = longueur ; envoie un paquet : appareil, commande A, longueur DE, données à partir de HL avec somme de contrôle en C341h, puis la somme
+R 2404D fonction 06h de la page 09h
+R 24096 fonction 07h de la page 09h ; lit l'en-tête de la réponse ; erreur de liaison si ce n'est pas un accusé de réception 56h
+R 240AF envoie une fin de transmission 92h et attend l'accusé
+R 240B3 envoie un accord 09h et attend l'accusé
+R 240B5 fonction 08h de la page 09h ; envoie un paquet sans données (commande H) et attend l'accusé
+R 240C4 fonction 09h de la page 09h ; attend que les deux fils du link soient au repos, 250 essais au plus
+R 240F3 fonction 0Ah de la page 09h ; envoie sur le link l'octet A, bit par bit
+R 240F4 fonction 0Bh de la page 09h ; envoie sur le link l'octet C, bit par bit
+R 24135 fonction 0Ch de la page 09h
+R 2413E fonction 0Dh de la page 09h
+R 241AF fonction 0Eh de la page 09h
+R 241D6 envoie un accusé de réception
+R 241E4 copie 9 octets de C352h vers C33Dh
+R 241ED copie 9 octets de C33Dh vers C352h
+R 241F5 fonction 10h de la page 09h ; reçoit l'en-tête d'un paquet : octet d'appareil en C33Dh, commande en C33Eh, longueur en C33Fh
+R 241F8 fonction 11h de la page 09h ; reçoit un en-tête de paquet : appareil en C33Dh, commande en C33Eh, longueur en C33Fh
+R 24220 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24235 fonction 12h de la page 09h ; attend une activité sur la liaison, puis reçoit un octet
+R 2423C fonction 13h de la page 09h
+R 2424D fonction 14h de la page 09h
+R 24255 fonction 15h de la page 09h ; reçoit un octet sur le link ; l'erreur 37 « LINK » est levée si rien n'arrive
+R 24337 réception d'une sauvegarde complète : WARNING, menu 60h, quatre blocs écrits à leur place
+R 243E0 fonction 16h de la page 09h
+R 24425 réception : nom déjà pris, DUPLICATE NAME et menu 61h (écrasé sans question en liaison silencieuse)
+R 24459 fonction 17h de la page 09h ; réception : remplace une variable existante (l'ancienne est supprimée)
+R 2449C fonction 18h de la page 09h
+R 244D3 réception : MEMORY FULL et menu 63h ; refus 36h de raison 03h en liaison silencieuse
+R 244FB réception : crée la variable, envoie l'accord 09h, reçoit les données
+R 24605 envoi d'une sauvegarde complète : en-tête de 9 octets (type 1Dh), quatre blocs de mémoire
+R 24678 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 246F2 fonction 19h de la page 09h
+R 24844 reprise après une erreur, filet posé en 09:4817
+R 2484A reprise après une erreur, filets posés en 09:520D, 09:5282
+R 248D2 liaison silencieuse : tri de la commande reçue
+R 24A54 reprise après une erreur, filet posé en 09:488E
+R 24A76 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24A7D partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24ABE partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24AC5 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24B16 installe le contexte 09:4D5Dh : écran LINK (touche kLinkIO)
+R 24B3D partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24B50 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24B5C partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24CB1 reprise après une erreur, filet posé en 09:4CCD
+R 24D57 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24D6A partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24D8D partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24E18 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24E19 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24E26 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24E37 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24E6E partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24EAA partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24EB6 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24ED2 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24EDF partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24EF9 fonction 21h de la page 09h
+R 24F12 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24F2B partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24F5C partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24F7F copie 10 octets de OP4 vers C1EEh
+R 24F88 copie 10 octets de C1EEh vers OP1
+R 24F8D copie 10 octets de C1EEh vers OP4
+R 24F9E copie 10 octets de OP1 vers C1EEh
+R 24FA3 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24FAC partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24FB1 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24FE9 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 24FF8 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 25039 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 25097 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 250CA reprise après une erreur, filets posés en 09:440E, 09:4500
+R 250E3 reprise après une erreur, filet posé en 09:4744
+R 250EE reprise après une erreur, filets posés en 09:4560, 09:4BBD, 09:4370, 09:47F3, 09:4605, 09:42C9
+R 25146 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 2514E partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 25156 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 2516A fonction 1Eh de la page 09h ; comme 5172h, sans les préparatifs de 4235h
+R 25172 fonction 1Dh de la page 09h ; attend une activité, reçoit l'en-tête d'un paquet et rend la commande dans A
+R 251D0 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 251DE reprise après une erreur, filet posé en 09:51D0
+R 251EE partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 252A2 fonction 1Ch de la page 09h
+R 252F0 choisit l'identifiant de machine, 86h ou 85h ; octet d'appareil à envoyer : 86h, ou 85h si le bit 6 de (IY+21) est mis
+R 252FA fonction 20h de la page 09h ; fin d'une session de liaison : écran effacé si besoin, sortie de l'écran courant
+R 25312 fonction 1Fh de la page 09h
+R 25418 appel d'une fonction numérotée de la page 09h (entrée système 571Ch)
+R 25467 installe le contexte 09:54A8h : liste des variables (VARS, CATALOG, MEM DELET)
+R 254B5 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 2554E partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 255BC partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25754 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25769 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 2576A partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 257B0 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 257E5 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 257FE fonction 23h de la page 09h ; le programme d'une application a disparu : zone vidée, applications restantes réinstallées
+R 2588F reprise après une erreur, filets posés en 09:587B, 09:5863
+R 258A1 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 2592A partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25930 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25933 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 2594F copie 10 octets de C1EEh vers OP1
+R 25958 copie 9 octets de C1EFh vers OP4+1
+R 25961 copie 9 octets de OP4+1 vers C1EFh
+R 2596A partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 259D2 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 259D7 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 259DA partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 259F0 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25A5F partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25A65 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25A71 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25A78 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25A82 partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25A8C partie de l'écran liste des variables (VARS, CATALOG, MEM DELET) (contexte 09:54A8h)
+R 25CD0 fonction 1Ah de la page 09h
+R 25D0D fonction 1Bh de la page 09h
+R 25D3F partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 25D88 partie de l'écran écran LINK (touche kLinkIO) (contexte 09:4D5Dh)
+R 25DD1 recule le curseur d'un caractère dans le tampon
+R 25DF2 avance le curseur d'un caractère dans le tampon
+R 25E07 insère le caractère A au curseur du tampon d'édition ; Z s'il n'y a plus de place
+R 25E72 remplace par A le caractère qui suit le curseur
+R 25E88 efface le caractère qui suit le curseur (D05Fh avance)
+R 25E9C lit le caractère qui suit le curseur ; Z en fin de texte
+R 25EAF porte le curseur à la fin du tampon
+R 25ED6 ouvre l'édition de la variable nommée dans OP1, curseur après son texte
+R 25EE0 ramène le curseur au début du tampon
+R 25F17 Z si le trou du tampon est plein
+R 25F29 Z si le tampon d'édition est vide
+R 25F2D Z si le curseur est au début du tampon
+R 25F32 Z si le curseur est à la fin du tampon
+R 25F3E vide le tampon d'édition
+R 25F4D touche début de ligne : recule jusqu'après le D6h précédent
+R 25F66 touche fin de ligne : avance jusqu'au D6h suivant
+R 25F76 touche gauche : recule d'un caractère dans le tampon et à l'écran
+R 25F92 touche droite : avance d'un caractère dans le tampon et à l'écran
+R 25FA3 touche haut : recule jusqu'à la même colonne de la ligne d'écran précédente
+R 25FDA touche bas : avance jusqu'à la même colonne de la ligne d'écran suivante
+R 2601D insère au curseur une chaîne terminée par 0, en l'affichant
+R 26032 NZ si le caractère avant le curseur termine un nom ou un nombre et que le texte inséré demande un espace
+R 260A9 insère un espace avant un mot qui suivrait un nom ou un nombre
+R 260D3 frappe le caractère A : insertion (avec les caractères en attente) ou remplacement, puis affichage
+R 26160 réécrit à l'écran le texte qui suit le curseur, puis efface la fin de la zone de texte
+R 261D1 recule jusqu'au début du tampon en reculant à l'écran
+R 261DA avance jusqu'à la fin du tampon en affichant le texte
+R 261E3 ouvre la ligne de saisie ! de l'écran de calcul et remet le curseur à la position D057h
+R 26222 prépare l'édition d'une variable : mémoire libre prêtée, début du tampon en D059h
+R 26233 range A et HL, trois octets, en D059h
+R 2623A fixe la fin du trou et du texte d'une édition qui s'ouvre
+R 26276 ouvre l'édition de la variable nommée dans OP1, ligne vide
+R 26289 range A et HL, trois octets, en D062h
+R 26291 ouvre un programme dans l'éditeur : texte gardé (00h retiré) ou jetons reconvertis en texte ; type 15h pendant l'édition
+R 262C9 reprise après une erreur, filet posé en 09:62AD
+R 262CF ferme l'édition : la variable reprend la taille de son texte
+R 262F5 touche INS : bascule le mode insertion (bit 4 de (IY+5))
+R 262FE rend dans A et HL les trois octets rangés en D05Fh
+R 26305 rend dans A et HL les trois octets rangés en D059h
+R 2630C rend dans A et HL les trois octets rangés en D062h
+R 26313 rend dans A et HL les trois octets rangés en D05Ch
+R 2631A installe le contexte 09:638Dh : message d'erreur (GOTO, QUIT)
+R 26361 partie de l'écran message d'erreur (GOTO, QUIT) (contexte 09:638Dh)
+R 2639A partie de l'écran message d'erreur (GOTO, QUIT) (contexte 09:638Dh)
+R 26429 partie de l'écran message d'erreur (GOTO, QUIT) (contexte 09:638Dh)
+R 264BE fonction 22h de la page 09h ; affiche l'écran d'erreur : efface l'écran, écrit le titre, puis le numéro et le message
+R 26510 affiche le numéro de l'erreur en décimal
+R 2651F partie de l'écran message d'erreur (GOTO, QUIT) (contexte 09:638Dh)
+R 280E8 multiplie OP1 par π/180 (degrés vers radians)
+R 280EC multiplie OP1 par 180/π (radians vers degrés)
+R 28989 cœur commun des fonctions trigonométriques et hyperboliques : rotations décimales sur la table 4B26h
+R 28FE8 OP1 = r cos θ, OP2 = r sin θ, depuis r dans OP1 et θ dans OP2
+R 29002 ►Pol : passage en coordonnées polaires
+R 29048 racine x-ième (ˣ√)
+R 29146 copie dans la mantisse de OP4 log(1 + 10^-k), ou log(2) pour le rang 0
+R 2914A copie dans la mantisse de OP2 log(1 + 10^-k), ou log(2) pour le rang 0
+R 29153 copie dans la mantisse de OP2 la correction de gain des rotations restantes, circulaires ou hyperboliques selon le bit 7 de OP5
+R 2915F copie dans la mantisse d'OP4 atan(10^-k) ou, si le bit 7 de OP5 est mis, atanh(10^-k), avec k donné par B
+R 2949D factorielle (!)
+R 29602 installe le contexte 0A:5705h : écran de calcul
+R 2962A utilisée seulement par `_PDspGrph`
+R 296D7 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 296D8 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 29712 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 29887 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 2993A partie de l'écran écran de calcul (contexte 0A:5705h)
+R 29961 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 2997C partie de l'écran écran de calcul (contexte 0A:5705h)
+R 299A0 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 299EC installe le contexte 0A:5705h : écran de calcul
+R 29A0C écran de calcul : remet à zéro la ligne de saisie !
+R 29A20 partie de l'écran écran de calcul (contexte 0A:5705h)
+R 29C93 reprise après une erreur, filet posé en 0A:5B5A
+R 29E34 exécute un réglage de mode par la table 5D97h
+R 29E40 lève l'erreur A
+R 29E8B exécute le réglage Normal
+R 29E94 exécute le réglage Sci
+R 29E9A exécute le réglage Eng
+R 29EA3 exécute le réglage Float
+R 29EA9 exécute le réglage dxDer1
+R 29EB4 exécute le réglage dxNDer
+R 29EBF exécute le réglage Radian
+R 29ECA exécute le réglage Degree
+R 29ED5 exécute le réglage Hex
+R 29EE8 exécute le réglage Dec
+R 29EEF exécute le réglage Oct
+R 29EFA exécute le réglage Bin
+R 29F03 exécute le réglage RectV
+R 29F0C exécute le réglage CylV
+R 29F12 exécute le réglage SphereV
+R 29F1B exécute le réglage PolarC
+R 29F20 exécute le réglage RectC
+R 29F25 exécute le réglage Func
+R 29F29 exécute le réglage Param
+R 29F2D exécute le réglage Pol
+R 29F31 exécute le réglage DifEq
+R 29F35 exécute le réglage PolarGC
+R 29F3E exécute le réglage RectGC
+R 29F43 exécute le réglage CoordOn
+R 29F48 exécute le réglage CoordOff
+R 29F4D exécute le réglage SeqG
+R 29F5B exécute le réglage SimulG
+R 29F66 exécute le réglage DrawLine
+R 29F7A exécute le réglage DrawDot
+R 29F85 exécute le réglage AxesOn
+R 29F8C exécute le réglage AxesOff
+R 29F93 exécute le réglage GridOn
+R 29F9A exécute le réglage GridOff
+R 29FA1 exécute le réglage LabelOn
+R 29FA6 exécute le réglage LabelOff
+R 2A207 octets d'axes de EXPLR en CECEh et CED9h selon le format du champ, erreur AXES
+R 2A473 arrondi à l'entier supérieur : -int(-OP1)
+R 2A771 reprise après une erreur, filet posé en 0A:670A
+R 2A777 affiche l'écran de mémoire : MEM FREE, puis la place prise par chaque sorte de variable ; installe le contexte 0A:6800h : mémoire libre (MEM FREE)
+R 2A7D6 partie de l'écran mémoire libre (MEM FREE) (contexte 0A:6800h)
+R 2A80D met à 0 le bit 4 de (IY+12h) : shiftAlpha
+R 2A811 partie de l'écran mémoire libre (MEM FREE) (contexte 0A:6800h)
+R 2A812 touche QUIT : pile du processeur remise à C1D6h, retour à l'écran de calcul ; reprise après une erreur, filets posés en 09:5315, 09:4A18
+R 2A815 partie de l'écran mémoire libre (MEM FREE) (contexte 0A:6800h)
+R 2A829 additionne, type par type, la place prise par chaque variable et son entrée de table (compteurs dans OP4 à OP6)
+R 2AAA5 utilisée seulement par `_getkey`
+R 2AAF9 utilisée seulement par `_getkey`
+R 2AD0C utilisée seulement par `_YTOX`
+R 2AD5E and, or, xor bit à bit
+R 2AD8B not bit à bit
+R 2ADB8 rotR
+R 2ADBC shftR
+R 2AE13 rotL
+R 2AE17 shftL
+R 2AEF5 utilisée seulement par `_RANDOM`
+R 2AF4B utilisée seulement par `_RANDOM`
+R 2C031 installe le contexte 0B:41E6h : éditeur de listes (LIST EDIT, STAT EDIT)
+R 2C0D1 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C0F7 installe le contexte 0B:41E6h : éditeur de listes (LIST EDIT, STAT EDIT)
+R 2C0FF partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C139 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C19B partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C1A5 routine de contexte, rangée comme sixième routine en 0B:434B ; routine de contexte, rangée comme sixième routine en 0B:4302 ; routine de contexte, rangée comme sixième routine en 0B:4409
+R 2C1F3 routine de contexte, rangée comme cinquième routine en 0B:51E3
+R 2C310 routine de contexte, rangée comme première routine en 0B:412D ; routine de contexte, rangée comme première routine en 0B:467C ; routine de contexte, rangée comme première routine en 0B:4330 ; routine de contexte, rangée comme première routine en 0B:42E8 ; routine de contexte, rangée comme première routine en 0B:415F
+R 2C3DF routine de contexte, rangée comme cinquième routine en 0B:45AE ; routine de contexte, rangée comme cinquième routine en 0B:5077 ; routine de contexte, rangée comme cinquième routine en 0B:4631
+R 2C409 routine de contexte, rangée comme cinquième routine en 0B:43D5
+R 2C5EF routine de contexte, rangée comme première routine en 0B:44AF
+R 2C61D partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C68B partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C6FD partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C774 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C877 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C881 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C88B partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C8A0 routine de contexte, rangée comme première routine en 0B:4625
+R 2C8FF partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C93C partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C952 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C979 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C983 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2C9A4 reprise après une erreur, filet posé en 0B:498B
+R 2C9BB partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CADA partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CAE0 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CB15 affiche « ________ »
+R 2CB23 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CB58 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CB5E partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CB7C partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CB85 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CBCF partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CBE7 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CBEE partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CBFE partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CC60 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CC6E partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CC76 affiche « Name= »
+R 2CC81 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CC82 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CC96 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CCC4 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CCE4 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CCEC partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CD7B partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CD8F partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CDA4 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CE15 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CE2D partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CE7D partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CEED partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2CFAF reprise après une erreur, filets posés en 0B:4F7C, 0B:4F57
+R 2CFBD reprise après une erreur, filets posés en 0B:4FEF, 0B:4FC6, 0B:4F37
+R 2CFC2 routine de contexte, rangée comme troisième routine en 0B:45A8 ; routine de contexte, rangée comme troisième routine en 0B:5071
+R 2CFE2 routine de contexte, rangée comme troisième routine en 0B:43CF
+R 2CFE8 routine de contexte, rangée comme troisième routine en 0B:462B
+R 2D011 routine de contexte, rangée comme troisième routine en 0B:4336 ; routine de contexte, rangée comme troisième routine en 0B:42EE
+R 2D02D reprise après une erreur, filets posés en 0B:4FB2, 0B:5021
+R 2D05D partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D063 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D0A5 routine de contexte, rangée comme première routine en 0B:45A2 ; routine de contexte, rangée comme première routine en 0B:506B
+R 2D0D7 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D131 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D13E partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D199 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D1BA partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D1C7 reprise après une erreur, filet posé en 0B:51A1
+R 2D23C partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D249 partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2D262 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D292 affiche « ________ »
+R 2D2BE partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D2C0 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D2D2 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D2F1 `_vputmap` ; avec A = D8h
+R 2D356 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D388 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2D47A routine de contexte, rangée comme sixième routine en 0B:431A ; routine de contexte, rangée comme sixième routine en 0B:42F7 ; routine de contexte, rangée comme sixième routine en 0B:43A8 ; routine de contexte, rangée comme sixième routine en 0B:43EE ; routine de contexte, rangée comme sixième routine en 0B:441E
+R 2D488 installe le contexte 0B:5DA2h : table de valeurs (TABLE)
+R 2D4C5 routine de contexte, rangée comme sixième routine en 0B:54A2
+R 2D4C6 installe le contexte 0B:5DA2h : table de valeurs (TABLE)
+R 2D569 reprise après une erreur, filet posé en 0B:553C
+R 2D5D4 partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D5DC partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D614 partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D666 partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D6BE partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D6C6 partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D6DF partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D7FD reprise après une erreur, filets posés en 0B:579C, 0B:57D2
+R 2D801 reprise après une erreur, filet posé en 0B:57B9
+R 2D86A partie de l'écran table de valeurs (TABLE) (contexte 0B:5DA2h)
+R 2D927 reprise après une erreur, filets posés en 0B:58BA, 0B:58FE
+R 2D92B reprise après une erreur, filet posé en 0B:58E5
+R 2DDC9 routine de contexte, rangée comme sixième routine en 0B:54AE
+R 2DE53 teste le bit 0 de (IY+22h)
+R 2DE64 partie de l'écran éditeur de listes (LIST EDIT, STAT EDIT) (contexte 0B:41E6h)
+R 2DE81 installe le contexte 0B:5DAFh : table de valeurs, saisie d'une valeur
+R 2E14A `_vputmap` ; avec A = 20h
+R 2E150 installe le contexte 0B:5DBCh : table de valeurs, second état de saisie
+R 2E36F reprise après une erreur, filet posé en 0B:633F
+R 2E656 installe le contexte 0B:666Bh : ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations
+R 2E678 touches de la ligne des tracés : ENTER ou A2h inverse le tracé, flèches vers les voisins, FFh sort de la ligne
+R 2E6CF partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E6E4 partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E712 partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E722 partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E735 partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E73C IX = adresse de l'article courant de la ligne des tracés (liste + 10 × D13Ah), aussi en D13Bh
+R 2E7BE partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E7D3 partie de l'écran ligne des tracés (Plot1, Plot2, Plot3) en haut de l'éditeur des équations (contexte 0B:666Bh)
+R 2E7EB octet de marche du tracé de l'article IX : C86Bh + (IX+8) / 2
+R 2E7FB installe le contexte 0B:684Ch : réglage de la table (TABLE SETUP)
+R 2E828 partie de l'écran réglage de la table (TABLE SETUP) (contexte 0B:684Ch)
+R 2E82F installe le contexte 0B:684Ch : réglage de la table (TABLE SETUP)
+R 2E83D partie de l'écran réglage de la table (TABLE SETUP) (contexte 0B:684Ch)
+R 2E859 partie de l'écran réglage de la table (TABLE SETUP) (contexte 0B:684Ch)
+R 2E8BE partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2E8D0 partie de l'écran tracés statistiques (STAT PLOTS) (contexte 0B:6AE4h)
+R 2E8F7 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2E98C partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2E9A3 installe le contexte 0B:6AF1h : définition d'un tracé statistique (« Xlist Name= »)
+R 2E9C8 installe le contexte 0B:6AE4h : tracés statistiques (STAT PLOTS)
+R 2E9E3 affiche « K(Q(W(ᵇ »
+R 2EAFE affiche « K(Q(W(ᵇ »
+R 2EB02 partie de l'écran tracés statistiques (STAT PLOTS) (contexte 0B:6AE4h)
+R 2EB1B partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2EBEB partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2EC07 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2EC8A partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2EFA6 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F164 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F179 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F1B1 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F1C0 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F25E partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F283 routine de contexte, rangée comme deuxième routine en 0B:6C7D ; routine de contexte, rangée comme troisième routine en 0B:6C83
+R 2F310 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F324 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F336 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F365 routine de contexte, rangée comme sixième routine en 0B:7355 ; routine de contexte, rangée comme sixième routine en 0B:6C77
+R 2F366 partie de l'écran définition d'un tracé statistique (« Xlist Name= ») (contexte 0B:6AF1h)
+R 2F471 routine de contexte, rangée comme cinquième routine en 0B:744A
+R 2F4A7 routine de contexte, rangée comme première routine en 0B:743F
+R 2F6FA routine de contexte, rangée comme première routine en 0B:74B6 ; routine de contexte, rangée comme première routine en 0B:769E
+R 30000 convertit OP1 de l'unité H vers l'unité L
+R 3007F rend HL = adresse lue dans la table HL au rang du quartet haut de A, plus B fois le quartet bas de A
+R 30098 met dans OP2 le facteur de conversion de l'unité A
+R 302B5 calcule l'adresse du dessin d'un caractère de la grande police
+R 309A5 calcule l'adresse du dessin d'un caractère de la petite police
+R 3106D installe le contexte 0C:508Dh : éditeur de matrices
+R 3109A partie de l'écran éditeur de matrices (contexte 0C:508Dh)
+R 310A0 partie de l'écran éditeur de matrices (contexte 0C:508Dh)
+R 31105 partie de l'écran éditeur de matrices (contexte 0C:508Dh)
+R 311CA routine de contexte, rangée comme cinquième routine en 0C:52D2 ; routine de contexte, rangée comme cinquième routine en 0C:5153 ; routine de contexte, rangée comme cinquième routine en 0C:6006
+R 31205 reprise après une erreur, filet posé en 0C:51D3
+R 3120B routine de contexte, rangée comme cinquième routine en 0C:53E9
+R 3122A partie de l'écran éditeur de matrices (contexte 0C:508Dh)
+R 313AA routine de contexte, rangée comme première routine en 0C:52C7
+R 31604 partie de l'écran éditeur de vecteurs (contexte 0C:5F22h)
+R 3168D affiche « MATRX »
+R 316A6 partie de l'écran éditeur de matrices (contexte 0C:508Dh)
+R 31734 routine de contexte, rangée comme troisième routine en 0C:52D8 ; routine de contexte, rangée comme troisième routine en 0C:5159
+R 3174A reprise après une erreur, filet posé en 0C:5734
+R 31770 installe le contexte 0C:5804h : solveur (« eqn: »)
+R 317ED partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31801 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31811 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31904 reprise après une erreur, filets posés en 0C:58DF, 0C:5924
+R 31968 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31997 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 3199F partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 319A9 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 319CA partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 319D8 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31A2D partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31A42 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31A4B partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31A69 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31A75 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31A9A partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31AB5 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31AC9 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31AD5 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31AE8 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31B0E partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31B1C partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31B2B partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31B61 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31B69 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31B70 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31BEB partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31BF2 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31C01 affiche « left-rt= »
+R 31C41 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31C6C efface la variable temporaire de la courbe du solveur (nom 2Ah)
+R 31D31 graphe du solveur : bit 1 de (IY+8) mis
+R 31D4E partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31D55 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31D86 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31DBA partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31DED partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31E0B partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31E64 partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31EAF partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31EC9 reprise après une erreur, filet posé en 0C:5EBB
+R 31EE9 reprise après une erreur, filet posé en 0C:5EDD
+R 31EFD partie de l'écran solveur (« eqn: ») (contexte 0C:5804h)
+R 31F04 rend dans A et HL les trois octets rangés en D078h
+R 31F0E installe le contexte 0C:5F22h : éditeur de vecteurs
+R 31F2F partie de l'écran éditeur de vecteurs (contexte 0C:5F22h)
+R 31F35 partie de l'écran éditeur de vecteurs (contexte 0C:5F22h)
+R 31F36 partie de l'écran éditeur de vecteurs (contexte 0C:5F22h)
+R 31FA5 routine de contexte, rangée comme première routine en 0C:53DD
+R 3203F routine de contexte, rangée comme sixième routine en 0C:6000
+R 3204B routine de contexte, rangée comme troisième routine en 0C:600C
+R 32061 reprise après une erreur, filet posé en 0C:604B
+R 32066 partie de l'écran éditeur de vecteurs (contexte 0C:5F22h)
+R 32085 installe le contexte 0C:60CDh : éditeur des équations du graphe (y(x)=)
+R 320DA partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 321C5 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 322CE partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 322D1 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 322E1 reprise après une erreur, filet posé en 0C:62D1
+R 32323 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32324 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 3232B partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 323D1 reprise après une erreur, filet posé en 0C:6371
+R 323D7 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 323E2 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 323E8 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32401 reprise après une erreur, filet posé en 0C:63F0
+R 3240D partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 324CE partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 324DD partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 324E5 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32528 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 3256A ouvre le menu de l'éditeur d'équations selon le mode de graphe (54h à 57h)
+R 32585 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 325B9 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 325CC partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 325FE reprise après une erreur, filet posé en 0C:65EE
+R 3268C partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 326BB partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 326C4 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 327EF partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 327F7 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32809 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 3281A partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32844 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 3285C partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32941 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 3295D partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 32977 partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 3299B partie de l'écran éditeur des équations du graphe (y(x)=) (contexte 0C:60CDh)
+R 35764 range les registres en _asm_reg_af et suivants avant de lancer un module ; lance le programme nommé dans OP1 avec AF, BC, DE et HL (D624h à D62Bh) et rend ses registres
+R 357A5 recharge en D748h le programme appelant après l'appel d'un module
+R 357CF reprise après une erreur, filet posé en 0D:5783
+R 358DD reprise après une erreur, filet posé en 0D:58CE
+R 358E0 écran d'application (numéro de 28h ou plus) : emplacement, programme de l'application chargé en D748h si besoin, puis routine d'installation ; écran d'application (28h et plus) : programme de l'emplacement chargé en D748h si besoin
+R 3590A rang (1, 2 ou 3) de l'application nommée dans OP1 parmi les applications installées
+R 3591D mot rangé en D718h pour l'application nommée dans OP1
+R 35932 routine utilisateur du réveil : contrôle de D48Fh puis saut en D490h
+R 35951 routine utilisateur de l'extinction : contrôle de D558h puis saut en D559h
+R 35970 cherche et lance le programme √EXPR
+R 3598F cherche et lance le programme √PARSE
+R 359BB cherche et lance le programme √EXEC
+R 359FB cherche et lance le programme √FORM
+R 35A1A cherche et lance le programme √CMDTOK
+R 35A40 cherche et lance le programme √HOME
+R 35A70 cherche et lance le programme √KEY
+R 35A98 cherche et lance le programme √GRF
+R 35ABC touche QUIT : pile du processeur remise à C1D6h, retour à l'écran de calcul ; reprise après une erreur, filets posés en 09:5315, 09:4A18
+R 35ABF installe une application ; messages « Already Installed » et « No room to install » ; installe une application : emplacement, blocs copiés sous D621h, menus corrigés, case du menu MATH
+R 35C92 cherche un emplacement d'application libre : C = 1 à 3, Z si libre
+R 35CCC adresse de la fonction A dans la table d'une application installée (D710h)
+R 35CFE appelle une fonction d'application : programme chargé en D748h si besoin, appel sous filet, programme précédent rechargé
+R 35D6D reprise après une erreur, filet posé en 0D:5D23
+R 35DB6 écran de saisie d'application : crée les variables de la liste qui manquent
+R 35DF8 écran de saisie d'application : affiche les lignes de la liste D069h
+R 35E27 écran de saisie d'application : passe à l'entrée suivante de la liste
+R 35E50 écran de saisie d'application : affiche une ligne (repère, libellé, =, valeur)
+R 35EA4 écran de saisie d'application : affiche la valeur d'une ligne
+R 35EFA écran de saisie d'application : ouvre l'édition de la ligne courante
+R 35FCA écran de saisie d'application : traite une touche
+R 3609C écran de saisie d'application : range la valeur tapée dans la variable de la ligne courante
+R 3610A reprise après une erreur, filet posé en 0D:611B
+R 3610E écran de saisie d'application : réaffiche la valeur de la ligne courante
+R 3611B écran de saisie d'application : range la valeur, sous un filet d'erreur
+M C00F _curRow
+M C010 _curCol
+M C089 _OP1
+M C08A _OP1EXPM
+M C08B _OP1EXPL
+M C08C _OP1M
+M C093 _OP1EXT
+M C094 _OP2
+M C095 _OP2EXPM
+M C096 _OP2EXPL
+M C097 _OP2M
+M C09E _OP2EXT
+M C09F _OP3
+M C0A0 _OP3EXPM
+M C0A1 _OP3EXPL
+M C0A2 _OP3M
+M C0A9 _OP3EXT
+M C0AA _OP4
+M C0AB _OP4EXPM
+M C0AC _OP4EXPL
+M C0AD _OP4M
+M C0B4 _OP4EXT
+M C0B5 _OP5
+M C0B6 _OP5EXPM
+M C0B7 _OP5EXPL
+M C0B8 _OP5M
+M C0BF _OP5EXT
+M C0C0 _OP6
+M C0C1 _OP6EXPM
+M C0C2 _OP6EXPL
+M C0C3 _OP6M
+M C0CA _OP6EXT
+M C0F9 _textShadow
+M C37C _penCol
+M C37D _penRow
+M C392 _ABS_SRC_ADDR
+M C395 _ABS_DEST_ADDR
+M C398 _MM_NUM_BYTES
+M C9FA _plotSScreen
+M CFAB _cmdShadow
+M D624 _asm_reg_af
+M D625 _asm_reg_a
+M D626 _asm_reg_l
+M D627 _asm_reg_h
+M D628 _asm_reg_bc
+M D629 _asm_reg_b
+M D62A _asm_reg_de
+M D62B _asm_reg_d
+M D748 _asm_exec_ram
